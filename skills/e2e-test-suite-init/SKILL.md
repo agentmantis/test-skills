@@ -4,7 +4,6 @@ description: |
   Scaffolds a complete Playwright E2E test suite from scratch. Creates the e2e/ directory with configuration files, folder structure, base page class, custom fixtures, auth setup, and environment config. Use when: setting up E2E tests for a new project, initialising a Playwright test suite, or bootstrapping the e2e directory.
 user-invocable: true
 argument-hint: "[project-name]"
-disable-model-invocation: true
 ---
 
 # Initialise E2E Test Suite

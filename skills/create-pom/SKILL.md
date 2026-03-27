@@ -4,7 +4,6 @@ description: |
   Creates a Page Object Model (POM) class for a specified page in a Playwright E2E test suite. Generates the POM file with proper structure, comment banners, JSDoc, setUp/tearDown lifecycle methods, and locators. Use when asked to create a POM, page object, or page model.
 user-invocable: true
 argument-hint: "[page-name]"
-disable-model-invocation: true
 ---
 
 # Create Page Object Model
