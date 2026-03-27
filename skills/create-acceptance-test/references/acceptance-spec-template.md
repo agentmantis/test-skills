@@ -1,6 +1,6 @@
-# Functional Spec Template
+# Acceptance Spec Template
 
-Copy and adapt this template when creating a new ticket-driven functional test.
+Copy and adapt this template when creating a new ticket-driven acceptance test.
 
 ```typescript
 import { test } from '../../fixtures/base';
@@ -60,10 +60,10 @@ test.describe('{TICKET}: {Short Description}', () => {
 ## Filename
 
 ```
-e2e/tests/functional/{TICKET}-{short-description}.spec.ts
+e2e/tests/acceptance/{TICKET}-{short-description}.spec.ts
 ```
 
-Example: `e2e/tests/functional/PROJ-456-bulk-export.spec.ts`
+Example: `e2e/tests/acceptance/PROJ-456-bulk-export.spec.ts`
 
 ## Promotion Reminder
 
@@ -71,4 +71,4 @@ When this ticket is Done, this test must be:
 1. **Promoted** to `tests/regression/` or `tests/smoke/` (rename to drop ticket prefix)
 2. **Deleted** if already covered by existing tests
 
-Use `/promote-functional-test {TICKET}` when ready.
+Use `/promote-acceptance-test {TICKET}` when ready.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "E2E Test Conventions"
+  short_description: "Core conventions and rules for Playwright E2E testing with TypeScript"
+  default_prompt: "Use $e2e-test-conventions to follow Playwright E2E testing conventions for project structure, naming, selectors, authentication, navigation, and environment configuration"

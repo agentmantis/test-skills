@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create POM"
+  short_description: "Creates a Page Object Model class for a Playwright E2E test suite"
+  default_prompt: "Use $create-pom to create a Page Object Model for the specified page"

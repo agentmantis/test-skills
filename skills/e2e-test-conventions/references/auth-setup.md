@@ -8,17 +8,19 @@ Authentication runs once in a dedicated setup project before all test projects.
 
 ```typescript
 import { test as setup, expect } from '@playwright/test';
-import { envConfig } from '../helpers/env-config';
+import { getBaseUrl, getCredentials, getAuthFilePath } from '../helpers/env-config';
 
-const authFile = 'e2e/.auth/user.json';
+const authFile = getAuthFilePath();
 
 setup('authenticate', async ({ page }) => {
+    const { email, password } = getCredentials();
+
     // Navigate to login page
-    await page.goto(envConfig.url + '/login');
+    await page.goto(getBaseUrl() + '/login');
 
     // Fill in credentials
-    await page.getByLabel('Email').fill(envConfig.email);
-    await page.getByLabel('Password').fill(envConfig.password);
+    await page.getByLabel('Email').fill(email);
+    await page.getByLabel('Password').fill(password);
     await page.getByRole('button', { name: 'Sign in' }).click();
 
     // Wait for authentication to complete
@@ -38,8 +40,9 @@ setup('authenticate', async ({ page }) => {
 
 ```typescript
 import { defineConfig, devices } from '@playwright/test';
+import { getAuthFilePath } from './helpers/env-config';
 
-const authFile = 'e2e/.auth/user.json';
+const authFile = getAuthFilePath();
 
 export default defineConfig({
     projects: [
@@ -58,10 +61,10 @@ export default defineConfig({
             testDir: './tests/regression',
         },
         {
-            name: 'chromium:functional',
+            name: 'chromium:acceptance',
             use: { ...devices['Desktop Chrome'], storageState: authFile },
             dependencies: ['setup'],
-            testDir: './tests/functional',
+            testDir: './tests/acceptance',
         },
         {
             name: 'chromium:smoke',
@@ -80,29 +83,53 @@ export default defineConfig({
 import * as dotenv from 'dotenv';
 import * as path from 'path';
 
+// Two-layer loading: base .env then environment-specific .env.{env}
 const env = process.env.TEST_ENV || 'production';
-const envFile = path.resolve(__dirname, `../.env.${env}`);
+const e2eDir = path.resolve(__dirname, '..');
 
-dotenv.config({ path: envFile });
+dotenv.config({ path: path.join(e2eDir, '.env') });
+dotenv.config({ path: path.join(e2eDir, `.env.${env}`) });
 
 function requireEnv(name: string): string {
     const value = process.env[name];
     if (!value) {
         throw new Error(
             `Missing required environment variable: ${name}\n` +
-            `Ensure ${envFile} exists and contains ${name}.\n` +
+            `Ensure e2e/.env or e2e/.env.${env} exists and contains ${name}.\n` +
             `Copy .env.example to .env.${env} and fill in the values.`
         );
     }
     return value;
 }
 
-export const envConfig = {
-    env,
-    url: requireEnv('BASE_URL'),
-    email: requireEnv('EMAIL'),
-    password: requireEnv('PASSWORD'),
-};
+/** Returns the full environment config object. */
+export function getEnvConfig() {
+    return {
+        env,
+        baseUrl: requireEnv('BASE_URL'),
+        email: requireEnv('LOGIN_EMAIL'),
+        password: requireEnv('LOGIN_PASSWORD'),
+        authFile: requireEnv('AUTH_FILE'),
+    };
+}
+
+/** Returns the BASE_URL for the active environment. */
+export function getBaseUrl(): string {
+    return requireEnv('BASE_URL');
+}
+
+/** Returns login credentials for the active environment. */
+export function getCredentials(): { email: string; password: string } {
+    return {
+        email: requireEnv('LOGIN_EMAIL'),
+        password: requireEnv('LOGIN_PASSWORD'),
+    };
+}
+
+/** Returns the path to the auth state file. */
+export function getAuthFilePath(): string {
+    return requireEnv('AUTH_FILE');
+}
 ```
 
 ### .env.example
@@ -114,8 +141,9 @@ export const envConfig = {
 # Select the active environment with: TEST_ENV=dev npx playwright test
 
 BASE_URL="https://your-app.example.com"
-EMAIL="test-user@example.com"
-PASSWORD="your-password"
+LOGIN_EMAIL="test-user@example.com"
+LOGIN_PASSWORD="your-password"
+AUTH_FILE="e2e/.auth/user.json"
 ```
 
 ## Rules
@@ -125,3 +153,4 @@ PASSWORD="your-password"
 - If the app uses IndexedDB for auth, you **must** pass `indexedDB: true` to `storageState()`
 - `.env.*` files are git-ignored — only `.env.example` is committed
 - All environment variables are required — missing ones throw with instructions
+- `dotenv` never overwrites already-set variables — CLI and CI-injected values always win

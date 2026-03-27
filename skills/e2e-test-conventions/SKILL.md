@@ -37,7 +37,7 @@ e2e/
 │   └── base.page.ts         # Abstract base class — all POMs extend this
 ├── test-data/               # External test data (JSON files)
 ├── tests/                   # Test specs organised by suite
-│   ├── functional/          # Ticket-driven acceptance tests (temporary)
+│   ├── acceptance/          # Ticket-driven acceptance tests (temporary)
 │   ├── regression/          # Full regression tests (permanent)
 │   └── smoke/               # Quick critical-path checks
 ├── playwright.config.ts
@@ -64,7 +64,7 @@ The Playwright config defines projects using `{browser}:{suite}` naming:
 | Suite | Directory | Purpose | Lifecycle |
 | ----- | --------- | ------- | --------- |
 | `regression` | `tests/regression/` | Full regression | Permanent |
-| `functional` | `tests/functional/` | Ticket-driven acceptance | Temporary — promote or delete |
+| `acceptance` | `tests/acceptance/` | Ticket-driven acceptance | Temporary — promote or delete |
 | `smoke` | `tests/smoke/` | Critical-path sanity | Permanent |
 
 Every project depends on the `setup` project which handles authentication.
@@ -88,7 +88,7 @@ npx playwright test --project="firefox:*"              # One browser, all suites
 | Page Object Model | `{feature}.page.ts` in `poms/` | `dashboard.page.ts` |
 | Regression spec | `{feature}.spec.ts` in `tests/regression/` | `dashboard.spec.ts` |
 | Smoke spec | `{feature}.spec.ts` in `tests/smoke/` | `dashboard.spec.ts` |
-| Functional spec | `{TICKET}-{description}.spec.ts` in `tests/functional/` | `PROJ-123-bulk-delete.spec.ts` |
+| Acceptance spec | `{TICKET}-{description}.spec.ts` in `tests/acceptance/` | `PROJ-123-bulk-delete.spec.ts` |
 | Test data | `{feature}.json` in `test-data/` | `dashboard.json` |
 
 The `{feature}` name **must match** across POM, spec, and test-data files.
@@ -172,22 +172,33 @@ Each environment has its own `.env.{env}` file in the `e2e/` directory:
 
 ```env
 BASE_URL="https://your-app.example.com"
-EMAIL="test-user@example.com"
-PASSWORD="your-password"
+LOGIN_EMAIL="test-user@example.com"
+LOGIN_PASSWORD="your-password"
+AUTH_FILE="e2e/.auth/user.json"
 ```
 
 ### Selecting the Active Environment
 
 ```bash
-TEST_ENV=dev npx playwright test          # loads .env.dev
-TEST_ENV=production npx playwright test    # loads .env.production
+TEST_ENV=dev npx playwright test          # loads .env then .env.dev
+TEST_ENV=production npx playwright test    # loads .env then .env.production
 npx playwright test                        # defaults to production
 ```
 
+### Two-Layer Loading
+
+`helpers/env-config.ts` reads `TEST_ENV` and loads environment variables in two layers via `dotenv`:
+
+1. `e2e/.env` — base file (can hold `TEST_ENV` and all variables)
+2. `e2e/.env.{env}` — optional environment-specific override
+
+**Both files are optional.** If neither exists the process relies on variables already present in the environment (e.g. injected by CI or a container). `dotenv` never overwrites a variable that is already set, so CLI exports and CI-injected values always win.
+
+The module exports helper functions — `getEnvConfig()`, `getBaseUrl()`, `getCredentials()`, and `getAuthFilePath()` — instead of a static constant. Loading runs once per process; subsequent calls are no-ops.
+
 ### Rules
 
-- `helpers/env-config.ts` reads `TEST_ENV`, loads the matching `.env.{env}` file, and exports the config
-- All variables (`BASE_URL`, `EMAIL`, `PASSWORD`) are **required** — missing ones throw an error
+- All variables (`BASE_URL`, `LOGIN_EMAIL`, `LOGIN_PASSWORD`, `AUTH_FILE`) are **required** — missing ones throw an error
 - **Never fall back to hardcoded defaults**
 - `.env.*` files contain secrets and are **git-ignored**
 - `.env.example` is the only env file committed — it serves as the template

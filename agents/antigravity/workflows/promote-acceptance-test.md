@@ -1,27 +1,18 @@
----
-name: promote-functional-test
-description: |
-  Promotes a functional test to the regression or smoke test suite. Renames the file to remove the ticket prefix, moves it to the target directory, and updates the test.describe block. Use when asked to promote, graduate, or move a functional test to regression or smoke.
-user-invocable: true
-argument-hint: "[TICKET or file-path]"
-disable-model-invocation: true
----
+# Promote Acceptance Test
 
-# Promote Functional Test
-
-Move a completed functional test from `tests/functional/` to `tests/regression/` or `tests/smoke/`.
+Move a completed acceptance test from `tests/acceptance/` to `tests/regression/` or `tests/smoke/`.
 
 ---
 
 ## Workflow
 
-1. **Locate the functional test** — search `e2e/tests/functional/` for the ticket key or file path
-2. **Determine the target suite** — regression (default) or smoke (if user specifies)
+1. **Locate the acceptance test** -- search `e2e/tests/acceptance/` for the ticket key or file path
+2. **Determine the target suite** -- regression (default) or smoke (if user specifies)
 3. **Check for an existing spec** in the target directory for the same feature
    - If one exists, merge the tests into the existing `test.describe` block
    - If not, create a new spec file
 4. **Apply the promotion changes** (see checklist below)
-5. **Delete the original functional spec** from `tests/functional/`
+5. **Delete the original acceptance spec** from `tests/acceptance/`
 6. **Run the test** in its new location:
    ```bash
    npx playwright test --project="chromium:regression" {feature}.spec.ts
@@ -36,13 +27,13 @@ Move a completed functional test from `tests/functional/` to `tests/regression/`
 Remove the ticket key prefix:
 
 ```
-BEFORE: e2e/tests/functional/PROJ-456-bulk-export.spec.ts
+BEFORE: e2e/tests/acceptance/PROJ-456-bulk-export.spec.ts
 AFTER:  e2e/tests/regression/bulk-export.spec.ts
 ```
 
 If the feature already has a regression spec (e.g., `vault.spec.ts`), merge the tests into that file instead of creating a new one.
 
-### 2. Update `test.describe`
+### 2. Update test.describe
 
 Remove the ticket key from the describe block:
 
@@ -80,7 +71,7 @@ npx playwright test --project="*:regression" {feature}.spec.ts
 
 ### 5. Delete the Original
 
-Remove the functional spec from `tests/functional/` after confirming the promoted version passes.
+Remove the acceptance spec from `tests/acceptance/` after confirming the promoted version passes.
 
 ---
 
@@ -91,16 +82,16 @@ Remove the functional spec from `tests/functional/` after confirming the promote
 | Feature is permanent, no existing regression spec | Promote to `tests/regression/{feature}.spec.ts` |
 | Feature is permanent, regression spec already exists | Merge tests into the existing regression spec |
 | Feature is on the critical path | Promote to `tests/smoke/{feature}.spec.ts` |
-| Feature is fully covered by existing tests | Delete the functional spec |
-| Feature was reverted | Delete the functional spec |
+| Feature is fully covered by existing tests | Delete the acceptance spec |
+| Feature was reverted | Delete the acceptance spec |
 
 ---
 
 ## Example: Full Promotion
 
-### Before (functional)
+### Before (acceptance)
 
-File: `e2e/tests/functional/MANT-123-vault-bulk-delete.spec.ts`
+File: `e2e/tests/acceptance/MANT-123-vault-bulk-delete.spec.ts`
 
 ```typescript
 import { test } from '../../fixtures/base';
@@ -152,4 +143,4 @@ test.describe('Vault Tests', () => {
 });
 ```
 
-Original file `e2e/tests/functional/MANT-123-vault-bulk-delete.spec.ts` is deleted.
+Original file `e2e/tests/acceptance/MANT-123-vault-bulk-delete.spec.ts` is **deleted**.

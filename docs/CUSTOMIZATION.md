@@ -76,7 +76,7 @@ The skills describe per-environment `.env.{env}` files. Adapt the pattern to mat
 **What to adapt:**
 
 - Environment names (e.g., `local`, `dev`, `staging`, `production`)
-- Variable names (e.g., `BASE_URL`, `API_URL`, `EMAIL`, `PASSWORD`)
+- Variable names (e.g., `BASE_URL`, `LOGIN_EMAIL`, `LOGIN_PASSWORD`, `AUTH_FILE`)
 - The `env-config.ts` loader to match your variable set
 - Default environment (the skills default to `production` when `TEST_ENV` is not set)
 
@@ -99,7 +99,7 @@ The skills assume the standard folder layout described in `e2e-test-conventions`
 
 - POM directory (default: `e2e/poms/`)
 - Test data directory (default: `e2e/test-data/`)
-- Test suite directories (default: `e2e/tests/regression/`, `e2e/tests/functional/`, `e2e/tests/smoke/`)
+- Test suite directories (default: `e2e/tests/regression/`, `e2e/tests/acceptance/`, `e2e/tests/smoke/`)
 - Fixture location (default: `e2e/fixtures/base.ts`)
 - Auth state file (default: `e2e/.auth/user.json`)
 

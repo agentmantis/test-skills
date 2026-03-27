@@ -1,0 +1,4 @@
+interface:
+  display_name: "Promote Acceptance Test"
+  short_description: "Promotes an acceptance test to the regression or smoke test suite"
+  default_prompt: "Use $promote-acceptance-test to promote the specified acceptance test to regression or smoke"
