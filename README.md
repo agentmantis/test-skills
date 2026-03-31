@@ -5,9 +5,25 @@
 
 # TestSkills
 
-> Agent skills that teach AI coding assistants to write production-grade Playwright E2E tests — scaffold projects, generate Page Object Models, and manage test lifecycle from acceptance through regression.
+> Agent skills that turn AI coding assistants into senior-level SDETs — writing production-grade Playwright E2E tests, scaffolding projects, generating Page Object Models, and managing the full test lifecycle from acceptance through regression.
 
 Install once, and your agent knows how to structure, write, and maintain end-to-end tests the way a senior SDET would. Skills follow the open [Agent Skills](https://agentskills.io) standard and work with 40+ AI coding agents.
+
+Fix the QA bottleneck AI created.
+
+## Why this exists
+
+AI agents can generate code, open PRs, and accelerate delivery —
+but they still struggle to create and maintain reliable end-to-end tests.
+
+This leaves QA as the bottleneck.
+
+TestSkills bridges that gap by teaching agents how to:
+- structure test suites correctly
+- write stable Playwright tests
+- manage the lifecycle from acceptance → regression
+
+So speed doesn't come at the cost of confidence.
 
 ## Quick Start
 
@@ -35,6 +51,20 @@ Then ask your agent:
 
 In Claude Code, skills also register as slash commands: `/e2e-test-suite-init`, `/create-pom`, `/create-regression-test`, `/create-acceptance-test`, `/promote-acceptance-test`.
 
+## Before vs After
+
+Without TestSkills:
+- inconsistent test structure
+- brittle Playwright tests
+- unclear promotion from acceptance → regression
+- QA bottlenecks as AI accelerates delivery
+
+With TestSkills:
+- standardised test architecture
+- repeatable Page Object Models
+- lifecycle-driven testing (acceptance → regression)
+- agents that behave like senior SDETs
+
 ## Skills
 
 | Skill | Type | Invoke | Description |
@@ -60,6 +90,17 @@ e2e-test-conventions (auto-loaded — always active)
     → create-acceptance-test (per ticket)
       → promote-acceptance-test (when ticket is done)
 ```
+
+## Opinionated by design
+
+These skills enforce best practices used by senior SDETs.
+
+They prioritise:
+- stability over cleverness
+- readability over abstraction
+- lifecycle-driven testing over ad-hoc scripts
+
+Because AI-generated tests are only useful if they can be trusted.
 
 ## Supported Agents
 
@@ -170,6 +211,18 @@ TestSkills/
 These skills teach **generic Playwright patterns** that work with any UI framework. To adapt them to your project's specific base classes, fixtures, folder structure, or auth flow, see **[docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md)**.
 
 </details>
+
+## Built by Agent Mantis
+
+TestSkills is part of the Agent Mantis ecosystem —
+a Testing-as-a-Service platform designed for AI-native development teams.
+
+If you're using AI to ship faster, Agent Mantis helps you:
+- validate changes continuously
+- orchestrate testing workflows
+- maintain confidence at scale
+
+→ Learn more: https://agentmantis.com
 
 ## Contributing
 
