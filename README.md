@@ -1,20 +1,26 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Skills](https://img.shields.io/badge/skills-6-green.svg)](#skills)
-[![Agents](https://img.shields.io/badge/agents-5+-orange.svg)](#supported-agents)
+[![Agents](https://img.shields.io/badge/agents-40+-orange.svg)](#supported-agents)
+[![Agent Skills](https://img.shields.io/badge/agent--skills-compatible-brightgreen.svg)](https://agentskills.io)
 
 # TestSkills
 
 > Agent skills that teach AI coding assistants to write production-grade Playwright E2E tests — scaffold projects, generate Page Object Models, and manage test lifecycle from acceptance through regression.
 
-Install once, and your agent knows how to structure, write, and maintain end-to-end tests the way a senior SDET would.
+Install once, and your agent knows how to structure, write, and maintain end-to-end tests the way a senior SDET would. Skills follow the open [Agent Skills](https://agentskills.io) standard and work with 40+ AI coding agents.
 
 ## Quick Start
 
 ```bash
-# Clone and install for your agent
-git clone https://github.com/AgentMantis/TestSkills.git
-cd TestSkills
-./install.sh claude-code          # or: codex, cursor, antigravity, gemini-cli
+npx skills add AgentMantis/TestSkills
+```
+
+Or install for a specific agent:
+
+```bash
+npx skills add AgentMantis/TestSkills --agent claude-code
+npx skills add AgentMantis/TestSkills --agent cursor
+npx skills add AgentMantis/TestSkills --skill create-pom   # single skill only
 ```
 
 Then ask your agent:
@@ -57,71 +63,53 @@ e2e-test-conventions (auto-loaded — always active)
 
 ## Supported Agents
 
-| Agent | Install Command | Target Directory |
-|-------|----------------|-----------------|
-| **Claude Code** | `./install.sh claude-code` | `.claude/skills/` |
-| **Codex** (OpenAI) | `./install.sh codex` | `.agents/skills/` |
-| **Cursor** | `./install.sh cursor` | `.cursor/rules/` |
-| **Antigravity** | `./install.sh antigravity` | `.agent/workflows/` |
-| **Gemini CLI** | `./install.sh gemini-cli` | `.gemini/skills/` |
-| **Other** | `./install.sh --target <dir>` | Custom directory |
+Skills follow the open [Agent Skills](https://agentskills.io) standard and work with **40+ AI coding agents** via `npx skills add`, including:
+
+| Agent | `npx skills add` | `install.sh` alternative |
+|-------|-------------------|--------------------------|
+| **Claude Code** | `--agent claude-code` | `./install.sh claude-code` |
+| **Codex** (OpenAI) | `--agent codex` | `./install.sh codex` |
+| **Cursor** | `--agent cursor` | `./install.sh cursor` |
+| **Antigravity** | `--agent antigravity` | `./install.sh antigravity` |
+| **Gemini CLI** | `--agent gemini-cli` | `./install.sh gemini-cli` |
+| **GitHub Copilot, Windsurf, Roo, 34+ more** | `--agent <name>` | `./install.sh --target <dir>` |
 
 <details>
 <summary><strong>Installation options</strong></summary>
 
-### Claude Code
+### Recommended: `npx skills`
 
 ```bash
-# Project-level (shared with your team via git)
-./install.sh claude-code
+# Install all skills (auto-detects your agent)
+npx skills add AgentMantis/TestSkills
 
-# Personal-level (available in all your projects)
-./install.sh claude-code --global
+# Target a specific agent
+npx skills add AgentMantis/TestSkills --agent claude-code
 
-# Single skill only
-./install.sh claude-code --skill create-pom
+# Install a single skill
+npx skills add AgentMantis/TestSkills --skill create-pom
+
+# Install globally (available in all projects)
+npx skills add AgentMantis/TestSkills -g
+
+# List available skills before installing
+npx skills add AgentMantis/TestSkills --list
 ```
 
-### Codex (OpenAI)
+### Alternative: `install.sh`
+
+Clone the repo and use the bundled installer for more control:
 
 ```bash
-./install.sh codex
-```
+git clone https://github.com/AgentMantis/TestSkills.git
+cd TestSkills
 
-The `AGENTS.md` file at the repo root also provides Codex-compatible flat instructions.
-
-### Cursor
-
-```bash
-./install.sh cursor
-```
-
-Cursor rules auto-activate based on file globs (e.g. `e2e/**/*.ts`).
-
-### Antigravity
-
-```bash
-./install.sh antigravity
-```
-
-Antigravity automatically discovers and follows any workflow file in `.agent/workflows/`.
-
-### Other Agents
-
-```bash
-# Auto-detect agent from project config
-./install.sh
-
-# Specify a custom target directory
-./install.sh --target .my-agent/rules
-```
-
-### Utility flags
-
-```bash
-./install.sh claude-code --dry-run     # Preview what will be installed
-./install.sh claude-code --uninstall   # Remove installed skills
-./install.sh --help                    # Show all options
+./install.sh claude-code                        # Project-level
+./install.sh claude-code --global               # Personal-level (~/.claude/skills/)
+./install.sh claude-code --skill create-pom     # Single skill
+./install.sh claude-code --dry-run              # Preview without installing
+./install.sh claude-code --uninstall            # Remove installed skills
+./install.sh --help                             # Show all options
 ```
 
 ### Manual Installation
