@@ -113,7 +113,9 @@ Skills follow the open [Agent Skills](https://agentskills.io) standard and work 
 | **Cursor** | `--agent cursor` | `./install.sh cursor` |
 | **Antigravity** | `--agent antigravity` | `./install.sh antigravity` |
 | **Gemini CLI** | `--agent gemini-cli` | `./install.sh gemini-cli` |
-| **GitHub Copilot, Windsurf, Roo, 34+ more** | `--agent <name>` | `./install.sh --target <dir>` |
+| **GitHub Copilot** | `--agent github-copilot` | `./install.sh --target <dir>` |
+| **Augment** | `--agent augment` | `./install.sh --target <dir>` |
+| **Windsurf, Roo, 30+ more** | `--agent <name>` | `./install.sh --target <dir>` |
 
 <details>
 <summary><strong>Installation options</strong></summary>
