@@ -42,7 +42,7 @@ e2e/
 
 ### Directory Details
 
-- **`e2e/auth/`** — Contains the authentication setup project. `auth.setup.ts` logs in once and saves the session state to `.auth/user.json`. This file is loaded by every test project via `storageState` in the Playwright config.
+- **`e2e/auth/`** — Contains the authentication setup project. `auth.setup.ts` logs in once and saves the session state to the path from `AUTH_FILE` via `getAuthFilePath()`. This file is loaded by every test project via `storageState` in the Playwright config.
 - **`e2e/fixtures/`** — Custom Playwright fixtures extending the default `test` object. The primary fixture (`base.ts`) adds a `testData` fixture that loads JSON from `test-data/`, stamps every string value with a unique suffix for parallel safety, and provides typed access to test data within each test.
 - **`e2e/helpers/`** — Shared utility functions that are NOT page objects. Key file: `env-config.ts` reads `TEST_ENV`, loads the matching `.env.{env}` file, and exports helper functions.
 - **`e2e/poms/`** — Page Object Models, one file per page/view. Every POM extends a base class that enforces `setUp()` and `tearDown()` lifecycle methods. POMs encapsulate all locators and page interactions.

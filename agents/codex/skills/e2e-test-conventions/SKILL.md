@@ -50,7 +50,7 @@ e2e/
 
 #### `e2e/auth/`
 
-Contains the authentication setup project. The `auth.setup.ts` file logs in once and saves the session state to `.auth/user.json`. This file is loaded by every test project via `storageState` in the Playwright config.
+Contains the authentication setup project. The `auth.setup.ts` file logs in once and saves the session state to the path from `AUTH_FILE` via `getAuthFilePath()`. This file is loaded by every test project via `storageState` in the Playwright config.
 
 #### `e2e/fixtures/`
 
@@ -64,7 +64,7 @@ Contains custom Playwright fixtures that extend the default `test` object. The p
 
 Shared utility functions that are NOT page objects. Key files:
 
-- `env-config.ts` -- Reads `TEST_ENV`, loads the matching `.env.{env}` file, and exports `{ env, url, email, password }`
+- `env-config.ts` -- Reads `TEST_ENV`, loads the matching `.env.{env}` file, and exports helper functions such as `getEnvConfig()`, `getBaseUrl()`, `getCredentials()`, and `getAuthFilePath()`
 
 #### `e2e/poms/`
 

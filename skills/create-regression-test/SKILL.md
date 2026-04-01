@@ -39,13 +39,16 @@ Every spec follows this exact pattern:
 
 ```typescript
 import { test } from '../../fixtures/base';
+import { getAuthFilePath } from '../../helpers/env-config';
 import { FeaturePage } from '../../poms/feature.page';
+
+const authFile = getAuthFilePath();
 
 test.describe('Feature Name Tests', () => {
     // One-time setup: clean stale data from previous failed runs
     test.beforeAll(async ({ browser }) => {
         const context = await browser.newContext({
-            storageState: 'e2e/.auth/user.json',
+            storageState: authFile,
         });
         const page = await context.newPage();
         const pom = new FeaturePage(page);

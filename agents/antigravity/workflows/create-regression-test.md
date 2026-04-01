@@ -60,13 +60,16 @@ Every spec MUST follow this exact pattern:
 
 ```typescript
 import { test } from '../../fixtures/base';
+import { getAuthFilePath } from '../../helpers/env-config';
 import { {Feature}Page } from '../../poms/{feature}.page';
+
+const authFile = getAuthFilePath();
 
 test.describe('{Feature Name} Tests', () => {
     // One-time setup: clean stale data from previous failed runs
     test.beforeAll(async ({ browser }) => {
         const context = await browser.newContext({
-            storageState: 'e2e/.auth/user.json',
+            storageState: authFile,
         });
         const page = await context.newPage();
         const pom = new {Feature}Page(page);
@@ -78,7 +81,7 @@ test.describe('{Feature Name} Tests', () => {
     // Optional: clean up data created during the suite
     // test.afterAll(async ({ browser }) => {
     //     const context = await browser.newContext({
-    //         storageState: 'e2e/.auth/user.json',
+    //         storageState: authFile,
     //     });
     //     const page = await context.newPage();
     //     const pom = new {Feature}Page(page);

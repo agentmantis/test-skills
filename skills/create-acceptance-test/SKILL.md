@@ -58,12 +58,15 @@ test.describe('PROJ-456: Bulk Export', () => {
 
 ```typescript
 import { test } from '../../fixtures/base';
+import { getAuthFilePath } from '../../helpers/env-config';
 import { FeaturePage } from '../../poms/feature.page';
+
+const authFile = getAuthFilePath();
 
 test.describe('PROJ-456: Bulk Export', () => {
     test.beforeAll(async ({ browser }) => {
         const context = await browser.newContext({
-            storageState: 'e2e/.auth/user.json',
+            storageState: authFile,
         });
         const page = await context.newPage();
         const pom = new FeaturePage(page);

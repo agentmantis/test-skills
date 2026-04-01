@@ -95,12 +95,15 @@ File: `e2e/tests/acceptance/MANT-123-vault-bulk-delete.spec.ts`
 
 ```typescript
 import { test } from '../../fixtures/base';
+import { getAuthFilePath } from '../../helpers/env-config';
 import { VaultPage } from '../../poms/vault.page';
+
+const authFile = getAuthFilePath();
 
 test.describe('MANT-123: Vault Bulk Delete', () => {
     test.beforeAll(async ({ browser }) => {
         const context = await browser.newContext({
-            storageState: 'e2e/.auth/user.json',
+            storageState: authFile,
         });
         const page = await context.newPage();
         const vault = new VaultPage(page);
@@ -121,12 +124,15 @@ File: `e2e/tests/regression/vault.spec.ts` (merged into existing spec, or new fi
 
 ```typescript
 import { test } from '../../fixtures/base';
+import { getAuthFilePath } from '../../helpers/env-config';
 import { VaultPage } from '../../poms/vault.page';
+
+const authFile = getAuthFilePath();
 
 test.describe('Vault Tests', () => {
     test.beforeAll(async ({ browser }) => {
         const context = await browser.newContext({
-            storageState: 'e2e/.auth/user.json',
+            storageState: authFile,
         });
         const page = await context.newPage();
         const vault = new VaultPage(page);
