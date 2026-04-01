@@ -108,7 +108,7 @@ e2e/
 
 #### `e2e/auth/`
 
-Contains the authentication setup project. The `auth.setup.ts` file logs in once and saves the session state to `.auth/user.json`. This file is loaded by every test project via `storageState` in the Playwright config.
+Contains the authentication setup project. The `auth.setup.ts` file logs in once and saves the session state to the path from `AUTH_FILE` via `getAuthFilePath()`. This file is loaded by every test project via `storageState` in the Playwright config.
 
 #### `e2e/fixtures/`
 
@@ -122,7 +122,7 @@ Contains custom Playwright fixtures that extend the default `test` object. The p
 
 Shared utility functions that are NOT page objects. Key files:
 
-- `env-config.ts` — Reads `TEST_ENV`, loads the matching `.env.{env}` file, and exports `{ env, url, email, password }`
+- `env-config.ts` — Reads `TEST_ENV`, loads the matching `.env.{env}` file, and exports helper functions such as `getEnvConfig()`, `getBaseUrl()`, `getCredentials()`, and `getAuthFilePath()`
 
 #### `e2e/poms/`
 
@@ -927,13 +927,16 @@ Every spec follows this exact pattern:
 
 ```typescript
 import { test } from '../../fixtures/base';
+import { getAuthFilePath } from '../../helpers/env-config';
 import { FeaturePage } from '../../poms/feature.page';
+
+const authFile = getAuthFilePath();
 
 test.describe('Feature Name Tests', () => {
     // One-time setup: clean stale data from previous failed runs
     test.beforeAll(async ({ browser }) => {
         const context = await browser.newContext({
-            storageState: 'e2e/.auth/user.json',
+            storageState: authFile,
         });
         const page = await context.newPage();
         const pom = new FeaturePage(page);
@@ -1047,13 +1050,16 @@ Copy and adapt this template when creating a new regression or smoke test.
 
 ```typescript
 import { test } from '../../fixtures/base';
+import { getAuthFilePath } from '../../helpers/env-config';
 import { {Feature}Page } from '../../poms/{feature}.page';
+
+const authFile = getAuthFilePath();
 
 test.describe('{Feature Name} Tests', () => {
     // One-time setup: clean stale data from previous failed runs
     test.beforeAll(async ({ browser }) => {
         const context = await browser.newContext({
-            storageState: 'e2e/.auth/user.json',
+            storageState: authFile,
         });
         const page = await context.newPage();
         const pom = new {Feature}Page(page);
@@ -1065,7 +1071,7 @@ test.describe('{Feature Name} Tests', () => {
     // Optional: clean up data created during the suite
     // test.afterAll(async ({ browser }) => {
     //     const context = await browser.newContext({
-    //         storageState: 'e2e/.auth/user.json',
+    //         storageState: authFile,
     //     });
     //     const page = await context.newPage();
     //     const pom = new {Feature}Page(page);
@@ -1270,12 +1276,15 @@ test.describe('PROJ-456: Bulk Export', () => {
 
 ```typescript
 import { test } from '../../fixtures/base';
+import { getAuthFilePath } from '../../helpers/env-config';
 import { FeaturePage } from '../../poms/feature.page';
+
+const authFile = getAuthFilePath();
 
 test.describe('PROJ-456: Bulk Export', () => {
     test.beforeAll(async ({ browser }) => {
         const context = await browser.newContext({
-            storageState: 'e2e/.auth/user.json',
+            storageState: authFile,
         });
         const page = await context.newPage();
         const pom = new FeaturePage(page);
@@ -1330,13 +1339,16 @@ Copy and adapt this template when creating a new ticket-driven acceptance test.
 
 ```typescript
 import { test } from '../../fixtures/base';
+import { getAuthFilePath } from '../../helpers/env-config';
 import { {Feature}Page } from '../../poms/{feature}.page';
+
+const authFile = getAuthFilePath();
 
 test.describe('{TICKET}: {Short Description}', () => {
     // One-time setup: clean stale data from previous failed runs
     test.beforeAll(async ({ browser }) => {
         const context = await browser.newContext({
-            storageState: 'e2e/.auth/user.json',
+            storageState: authFile,
         });
         const page = await context.newPage();
         const pom = new {Feature}Page(page);
@@ -1516,12 +1528,15 @@ File: `e2e/tests/acceptance/MANT-123-vault-bulk-delete.spec.ts`
 
 ```typescript
 import { test } from '../../fixtures/base';
+import { getAuthFilePath } from '../../helpers/env-config';
 import { VaultPage } from '../../poms/vault.page';
+
+const authFile = getAuthFilePath();
 
 test.describe('MANT-123: Vault Bulk Delete', () => {
     test.beforeAll(async ({ browser }) => {
         const context = await browser.newContext({
-            storageState: 'e2e/.auth/user.json',
+            storageState: authFile,
         });
         const page = await context.newPage();
         const vault = new VaultPage(page);
@@ -1542,12 +1557,15 @@ File: `e2e/tests/regression/vault.spec.ts` (merged into existing spec, or new fi
 
 ```typescript
 import { test } from '../../fixtures/base';
+import { getAuthFilePath } from '../../helpers/env-config';
 import { VaultPage } from '../../poms/vault.page';
+
+const authFile = getAuthFilePath();
 
 test.describe('Vault Tests', () => {
     test.beforeAll(async ({ browser }) => {
         const context = await browser.newContext({
-            storageState: 'e2e/.auth/user.json',
+            storageState: authFile,
         });
         const page = await context.newPage();
         const vault = new VaultPage(page);

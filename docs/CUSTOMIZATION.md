@@ -89,7 +89,7 @@ The skills describe a `storageState`-based auth setup. Adapt to your auth flow.
 - Login page URL and form selectors in `auth.setup.ts`
 - Whether to use `indexedDB: true` (needed for Firebase Auth, Supabase, AWS Amplify)
 - Post-login URL to wait for (e.g., `**/dashboard`, `**/home`)
-- Auth file path if different from `e2e/.auth/user.json`
+- Auth file path by setting `AUTH_FILE` in your env files
 
 ## Folder Structure
 
@@ -101,7 +101,7 @@ The skills assume the standard folder layout described in `e2e-test-conventions`
 - Test data directory (default: `e2e/test-data/`)
 - Test suite directories (default: `e2e/tests/regression/`, `e2e/tests/acceptance/`, `e2e/tests/smoke/`)
 - Fixture location (default: `e2e/fixtures/base.ts`)
-- Auth state file (default: `e2e/.auth/user.json`)
+- Auth state file location via the `AUTH_FILE` environment variable
 
 ## Ticket Prefix
 
