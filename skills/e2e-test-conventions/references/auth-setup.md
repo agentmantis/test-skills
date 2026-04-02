@@ -84,10 +84,19 @@ import * as dotenv from 'dotenv';
 import * as path from 'path';
 
 // Two-layer loading: base .env then environment-specific .env.{env}
-const env = process.env.TEST_ENV || 'production';
 const e2eDir = path.resolve(__dirname, '..');
 
 dotenv.config({ path: path.join(e2eDir, '.env') });
+
+const env = process.env.TEST_ENV;
+if (!env) {
+    throw new Error(
+        'Missing required environment variable: TEST_ENV\n' +
+        'Set TEST_ENV in your shell, CI variables, or e2e/.env before running Playwright.\n' +
+        'Failing fast is safer than defaulting E2E runs to production.'
+    );
+}
+
 dotenv.config({ path: path.join(e2eDir, `.env.${env}`) });
 
 function requireEnv(name: string): string {
@@ -135,10 +144,12 @@ export function getAuthFilePath(): string {
 ### .env.example
 
 ```env
-# Copy this file to .env.{env} (e.g., .env.dev, .env.test, .env.production)
-# and fill in the values for your environment.
+# Set TEST_ENV in e2e/.env or your shell/CI before running Playwright.
+# Example e2e/.env:
+# TEST_ENV=dev
 #
-# Select the active environment with: TEST_ENV=dev npx playwright test
+# Copy this file to .env.dev, .env.test, or another named environment file
+# and fill in the values for that environment.
 
 BASE_URL="https://your-app.example.com"
 LOGIN_EMAIL="test-user@example.com"

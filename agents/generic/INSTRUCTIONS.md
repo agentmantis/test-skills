@@ -301,10 +301,19 @@ import * as dotenv from 'dotenv';
 import * as path from 'path';
 
 // Two-layer loading: base .env then environment-specific .env.{env}
-const env = process.env.TEST_ENV || 'production';
 const e2eDir = path.resolve(__dirname, '..');
 
 dotenv.config({ path: path.join(e2eDir, '.env') });
+
+const env = process.env.TEST_ENV;
+if (!env) {
+    throw new Error(
+        'Missing required environment variable: TEST_ENV\n' +
+        'Set TEST_ENV in your shell, CI variables, or e2e/.env before running Playwright.\n' +
+        'Failing fast is safer than defaulting E2E runs to production.'
+    );
+}
+
 dotenv.config({ path: path.join(e2eDir, `.env.${env}`) });
 
 function requireEnv(name: string): string {
@@ -352,10 +361,12 @@ export function getAuthFilePath(): string {
 #### .env.example
 
 ```env
-# Copy this file to .env.{env} (e.g., .env.dev, .env.test, .env.production)
-# and fill in the values for your environment.
+# Set TEST_ENV in e2e/.env or your shell/CI before running Playwright.
+# Example e2e/.env:
+# TEST_ENV=dev
 #
-# Select the active environment with: TEST_ENV=dev npx playwright test
+# Copy this file to .env.dev, .env.test, or another named environment file
+# and fill in the values for that environment.
 
 BASE_URL="https://your-app.example.com"
 LOGIN_EMAIL="test-user@example.com"
@@ -525,26 +536,26 @@ AUTH_FILE="e2e/.auth/user.json"
 #### Selecting the Active Environment
 
 ```bash
-TEST_ENV=dev npx playwright test          # loads .env then .env.dev
-TEST_ENV=production npx playwright test    # loads .env then .env.production
-npx playwright test                        # defaults to production
+TEST_ENV=dev npx playwright test           # loads .env then .env.dev
+TEST_ENV=test npx playwright test          # loads .env then .env.test
+npx playwright test                        # fails fast if TEST_ENV is missing
 ```
 
 #### Two-Layer Loading
 
-`helpers/env-config.ts` reads `TEST_ENV` and loads environment variables in two layers via `dotenv`:
+`helpers/env-config.ts` loads environment variables in two layers via `dotenv`:
 
-1. `e2e/.env` — base file (can hold `TEST_ENV` and all variables)
-2. `e2e/.env.{env}` — optional environment-specific override
+1. `e2e/.env` — base file (optional, but useful for `TEST_ENV` and shared variables)
+2. `e2e/.env.{env}` — optional environment-specific override for the selected environment
 
-**Both files are optional.** If neither exists the process relies on variables already present in the environment (e.g. injected by CI or a container). `dotenv` never overwrites a variable that is already set, so CLI exports and CI-injected values always win.
+**Both files are optional, but `TEST_ENV` is not.** If `.env` is absent, set `TEST_ENV` in the shell or CI environment. When `TEST_ENV` is missing, the helper must throw immediately instead of defaulting to production. Failing fast is safer because a forgotten env var should never let an E2E run hit production by accident. `dotenv` never overwrites a variable that is already set, so CLI exports and CI-injected values always win.
 
 The module exports helper functions — `getEnvConfig()`, `getBaseUrl()`, `getCredentials()`, and `getAuthFilePath()` — instead of a static constant. Loading runs once per process; subsequent calls are no-ops.
 
 #### Environment Rules
 
-- All variables (`BASE_URL`, `LOGIN_EMAIL`, `LOGIN_PASSWORD`, `AUTH_FILE`) are **required** — missing ones throw an error
-- **Never fall back to hardcoded defaults**
+- `TEST_ENV`, `BASE_URL`, `LOGIN_EMAIL`, `LOGIN_PASSWORD`, and `AUTH_FILE` are **required** — missing ones throw an error
+- **Never fall back to hardcoded defaults or implicit production selection**
 - `.env.*` files contain secrets and are **git-ignored**
 - `.env.example` is the only env file committed — it serves as the template
 
@@ -1652,6 +1663,10 @@ blob-report/
 
 **`e2e/.env.example`:**
 ```env
+# Set TEST_ENV in e2e/.env or your shell/CI before running Playwright.
+# Example e2e/.env:
+# TEST_ENV=dev
+
 BASE_URL="https://your-app.example.com"
 LOGIN_EMAIL="test-user@example.com"
 LOGIN_PASSWORD="your-password"
@@ -1692,7 +1707,7 @@ Ask the user (or infer from the existing codebase) about:
 After generating all files, tell the user:
 
 1. Install Playwright browsers: `npx playwright install`
-2. Copy `.env.example` to `.env.production` and fill in values
+2. Set `TEST_ENV` in `.env` or your shell/CI, then copy `.env.example` to `.env.dev` and fill in values
 3. Create a POM for the first page (see section 2)
 4. Create the first test (see section 3)
 
@@ -1949,17 +1964,26 @@ import * as path from 'path';
 // ──────────────────────────────────────────────
 // Two-layer loading
 // ──────────────────────────────────────────────
-// Layer 1: e2e/.env         — base file (optional)
+// Layer 1: e2e/.env         — base file (optional, but can define TEST_ENV)
 // Layer 2: e2e/.env.{env}   — environment override (optional)
 //
 // dotenv never overwrites variables already present in the
 // environment, so CLI exports and CI-injected values always win.
 // ──────────────────────────────────────────────
 
-const env = process.env.TEST_ENV || 'production';
 const e2eDir = path.resolve(__dirname, '..');
 
 dotenv.config({ path: path.join(e2eDir, '.env') });
+
+const env = process.env.TEST_ENV;
+if (!env) {
+    throw new Error(
+        'Missing required environment variable: TEST_ENV\n' +
+        'Set TEST_ENV in your shell, CI variables, or e2e/.env before running Playwright.\n' +
+        'Failing fast is safer than defaulting E2E runs to production.'
+    );
+}
+
 dotenv.config({ path: path.join(e2eDir, `.env.${env}`) });
 
 // ──────────────────────────────────────────────

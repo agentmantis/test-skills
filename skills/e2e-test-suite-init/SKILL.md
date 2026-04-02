@@ -72,6 +72,10 @@ blob-report/
 
 **`e2e/.env.example`:**
 ```env
+# Set TEST_ENV in e2e/.env or your shell/CI before running Playwright.
+# Example e2e/.env:
+# TEST_ENV=dev
+
 BASE_URL="https://your-app.example.com"
 LOGIN_EMAIL="test-user@example.com"
 LOGIN_PASSWORD="your-password"
@@ -112,7 +116,7 @@ Ask the user (or infer from the existing codebase) about:
 After generating all files, tell the user:
 
 1. Install Playwright browsers: `npx playwright install`
-2. Copy `.env.example` to `.env.production` and fill in values
+2. Set `TEST_ENV` in `.env` or your shell/CI, then copy `.env.example` to `.env.dev` and fill in values
 3. Create a POM for the first page: `/create-pom [page-name]`
 4. Create the first test: `/create-regression-test [feature]`
 

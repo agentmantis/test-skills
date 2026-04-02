@@ -356,26 +356,26 @@ AUTH_FILE="e2e/.auth/user.json"
 ### Selecting the Active Environment
 
 ```bash
-TEST_ENV=dev npx playwright test          # loads .env then .env.dev
-TEST_ENV=production npx playwright test    # loads .env then .env.production
-npx playwright test                        # defaults to production
+TEST_ENV=dev npx playwright test           # loads .env then .env.dev
+TEST_ENV=test npx playwright test          # loads .env then .env.test
+npx playwright test                        # fails fast if TEST_ENV is missing
 ```
 
 ### Two-Layer Loading
 
-`helpers/env-config.ts` reads `TEST_ENV` and loads environment variables in two layers via `dotenv`:
+`helpers/env-config.ts` loads environment variables in two layers via `dotenv`:
 
-1. `e2e/.env` — base file (can hold `TEST_ENV` and all variables)
-2. `e2e/.env.{env}` — optional environment-specific override
+1. `e2e/.env` — base file (optional, but useful for `TEST_ENV` and shared variables)
+2. `e2e/.env.{env}` — optional environment-specific override for the selected environment
 
-**Both files are optional.** If neither exists the process relies on variables already present in the environment (e.g. injected by CI or a container). `dotenv` never overwrites a variable that is already set, so CLI exports and CI-injected values always win.
+**Both files are optional, but `TEST_ENV` is not.** If `.env` is absent, set `TEST_ENV` in the shell or CI environment. When `TEST_ENV` is missing, the helper must throw immediately instead of defaulting to production. Failing fast is safer because a forgotten env var should never let an E2E run hit production by accident. `dotenv` never overwrites a variable that is already set, so CLI exports and CI-injected values always win.
 
 The module exports helper functions — `getEnvConfig()`, `getBaseUrl()`, `getCredentials()`, and `getAuthFilePath()` — instead of a static constant. Loading runs once per process; subsequent calls are no-ops.
 
 ### Rules
 
-- All variables (`BASE_URL`, `LOGIN_EMAIL`, `LOGIN_PASSWORD`, `AUTH_FILE`) are **required** — missing ones throw an error
-- **Never fall back to hardcoded defaults**
+- `TEST_ENV`, `BASE_URL`, `LOGIN_EMAIL`, `LOGIN_PASSWORD`, and `AUTH_FILE` are **required** — missing ones throw an error
+- **Never fall back to hardcoded defaults or implicit production selection**
 - `.env.*` files contain secrets and are **git-ignored**
 - `.env.example` is the only env file committed — it serves as the template
 

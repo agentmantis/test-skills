@@ -7,17 +7,26 @@ import * as path from 'path';
 // ──────────────────────────────────────────────
 // Two-layer loading
 // ──────────────────────────────────────────────
-// Layer 1: e2e/.env         — base file (optional)
+// Layer 1: e2e/.env         — base file (optional, but can define TEST_ENV)
 // Layer 2: e2e/.env.{env}   — environment override (optional)
 //
 // dotenv never overwrites variables already present in the
 // environment, so CLI exports and CI-injected values always win.
 // ──────────────────────────────────────────────
 
-const env = process.env.TEST_ENV || 'production';
 const e2eDir = path.resolve(__dirname, '..');
 
 dotenv.config({ path: path.join(e2eDir, '.env') });
+
+const env = process.env.TEST_ENV;
+if (!env) {
+    throw new Error(
+        'Missing required environment variable: TEST_ENV\n' +
+        'Set TEST_ENV in your shell, CI variables, or e2e/.env before running Playwright.\n' +
+        'Failing fast is safer than defaulting E2E runs to production.'
+    );
+}
+
 dotenv.config({ path: path.join(e2eDir, `.env.${env}`) });
 
 // ──────────────────────────────────────────────
