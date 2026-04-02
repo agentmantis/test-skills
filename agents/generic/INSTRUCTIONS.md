@@ -35,15 +35,15 @@
   - [Spec Template](#spec-template)
   - [Test Data Template](#test-data-template)
   - [Regression File Checklist](#regression-file-checklist)
-- [4. Creating Acceptance Tests](#4-creating-acceptance-tests)
-  - [Acceptance Workflow](#acceptance-workflow)
-  - [Acceptance Naming Convention](#acceptance-naming-convention)
-  - [Acceptance Spec Structure](#acceptance-spec-structure)
-  - [Acceptance POM Rules](#acceptance-pom-rules)
-  - [Acceptance Spec Template](#acceptance-spec-template)
+- [4. Creating Handover Tests](#4-creating-handover-tests)
+  - [Handover Workflow](#handover-workflow)
+  - [Handover Naming Convention](#handover-naming-convention)
+  - [Handover Spec Structure](#handover-spec-structure)
+  - [Handover POM Rules](#handover-pom-rules)
+  - [Handover Spec Template](#handover-spec-template)
   - [Promotion Lifecycle](#promotion-lifecycle)
-  - [Acceptance File Checklist](#acceptance-file-checklist)
-- [5. Promoting Acceptance Tests](#5-promoting-acceptance-tests)
+  - [Handover File Checklist](#handover-file-checklist)
+- [5. Promoting Handover Tests](#5-promoting-handover-tests)
   - [Promotion Workflow](#promotion-workflow)
   - [Promotion Checklist](#promotion-checklist)
   - [Promotion Decision Matrix](#promotion-decision-matrix)
@@ -90,7 +90,7 @@ e2e/
 │   └── base.page.ts         # Abstract base class — all POMs extend this
 ├── test-data/               # External test data (JSON files)
 ├── tests/                   # Test specs organised by suite
-│   ├── acceptance/          # Ticket-driven acceptance tests (temporary)
+│   ├── handover/          # Ticket-driven handover tests (temporary)
 │   ├── regression/          # Full regression tests (permanent)
 │   └── smoke/               # Quick critical-path checks
 ├── playwright.config.ts
@@ -137,7 +137,7 @@ JSON files containing test data for each feature. Named to match the correspondi
 Test specs organised into three suites:
 
 - **`regression/`** — Permanent tests that run on every build. Full feature coverage.
-- **`acceptance/`** — Temporary tests tied to specific tickets. Promoted to regression or deleted when the ticket is done.
+- **`handover/`** — Temporary tests tied to specific tickets. Promoted to regression or deleted when the ticket is done.
 - **`smoke/`** — Quick sanity checks covering the critical path only.
 
 #### Configuration Files
@@ -160,7 +160,7 @@ The Playwright config defines projects using `{browser}:{suite}` naming:
 | Suite | Directory | Purpose | Lifecycle |
 | ----- | --------- | ------- | --------- |
 | `regression` | `tests/regression/` | Full regression | Permanent |
-| `acceptance` | `tests/acceptance/` | Ticket-driven acceptance | Temporary — promote or delete |
+| `handover` | `tests/handover/` | Ticket-driven handover | Temporary — promote or delete |
 | `smoke` | `tests/smoke/` | Critical-path sanity | Permanent |
 
 Every project depends on the `setup` project which handles authentication.
@@ -184,7 +184,7 @@ npx playwright test --project="firefox:*"              # One browser, all suites
 | Page Object Model | `{feature}.page.ts` in `poms/` | `dashboard.page.ts` |
 | Regression spec | `{feature}.spec.ts` in `tests/regression/` | `dashboard.spec.ts` |
 | Smoke spec | `{feature}.spec.ts` in `tests/smoke/` | `dashboard.spec.ts` |
-| Acceptance spec | `{TICKET}-{description}.spec.ts` in `tests/acceptance/` | `PROJ-123-bulk-delete.spec.ts` |
+| Handover spec | `{TICKET}-{description}.spec.ts` in `tests/handover/` | `PROJ-123-bulk-delete.spec.ts` |
 | Test data | `{feature}.json` in `test-data/` | `dashboard.json` |
 
 The `{feature}` name **must match** across POM, spec, and test-data files.
@@ -278,10 +278,10 @@ export default defineConfig({
             testDir: './tests/regression',
         },
         {
-            name: 'chromium:acceptance',
+            name: 'chromium:handover',
             use: { ...devices['Desktop Chrome'], storageState: authFile },
             dependencies: ['setup'],
-            testDir: './tests/acceptance',
+            testDir: './tests/handover',
         },
         {
             name: 'chromium:smoke',
@@ -1225,28 +1225,28 @@ When creating a regression/smoke test, you should produce:
 
 ---
 
-## 4. Creating Acceptance Tests
+## 4. Creating Handover Tests
 
-Generate a ticket-driven acceptance test that validates specific acceptance criteria.
+Generate a ticket-driven handover test that validates specific acceptance criteria.
 
 ---
 
-### Acceptance Workflow
+### Handover Workflow
 
 1. **Parse the ticket key and description** from the user's request (e.g., `PROJ-456 bulk export`)
 2. **Check if a POM exists** for the page under test in `e2e/poms/`
    - If yes, read it and add any new methods needed for this ticket's acceptance criteria
    - If no, create one first using the POM creation workflow (section 2)
 3. **Check if test data exists** — create or update as needed
-4. **Create the spec file** in `e2e/tests/acceptance/`
+4. **Create the spec file** in `e2e/tests/handover/`
 5. **Run the test** to verify it passes:
    ```bash
-   npx playwright test --project="chromium:acceptance" {TICKET}-{description}.spec.ts
+   npx playwright test --project="chromium:handover" {TICKET}-{description}.spec.ts
    ```
 
 ---
 
-### Acceptance Naming Convention
+### Handover Naming Convention
 
 #### Filename
 
@@ -1272,7 +1272,7 @@ test.describe('PROJ-456: Bulk Export', () => {
 
 ---
 
-### Acceptance Spec Structure
+### Handover Spec Structure
 
 ```typescript
 import { test } from '../../fixtures/base';
@@ -1312,9 +1312,9 @@ test.describe('PROJ-456: Bulk Export', () => {
 
 ---
 
-### Acceptance POM Rules
+### Handover POM Rules
 
-Acceptance tests follow **all** the same POM rules as regression/smoke tests:
+Handover tests follow **all** the same POM rules as regression/smoke tests:
 
 - **Use the existing POM** for the page under test
 - If the ticket requires new interactions, **add methods to the existing POM** — do NOT create a second POM for the same page
@@ -1333,9 +1333,9 @@ Acceptance tests follow **all** the same POM rules as regression/smoke tests:
 
 ---
 
-### Acceptance Spec Template
+### Handover Spec Template
 
-Copy and adapt this template when creating a new ticket-driven acceptance test.
+Copy and adapt this template when creating a new ticket-driven handover test.
 
 ```typescript
 import { test } from '../../fixtures/base';
@@ -1395,15 +1395,15 @@ test.describe('{TICKET}: {Short Description}', () => {
 | `{Feature}` | `Vault` (PascalCase) |
 | `{feature}` | `vault` (lowercase) |
 
-**Filename:** `e2e/tests/acceptance/{TICKET}-{short-description}.spec.ts`
+**Filename:** `e2e/tests/handover/{TICKET}-{short-description}.spec.ts`
 
-Example: `e2e/tests/acceptance/PROJ-456-bulk-export.spec.ts`
+Example: `e2e/tests/handover/PROJ-456-bulk-export.spec.ts`
 
 ---
 
 ### Promotion Lifecycle
 
-Acceptance tests are **temporary by design**. After the ticket is Done:
+Handover tests are **temporary by design**. After the ticket is Done:
 
 | Action | When |
 | ------ | ---- |
@@ -1413,39 +1413,39 @@ Acceptance tests are **temporary by design**. After the ticket is Done:
 
 #### Staleness Policy
 
-- Review `tests/acceptance/` after every sprint/release
+- Review `tests/handover/` after every sprint/release
 - Any spec whose ticket is Done/Closed should be promoted or deleted
-- Never leave acceptance tests running indefinitely
+- Never leave handover tests running indefinitely
 
 ---
 
-### Acceptance File Checklist
+### Handover File Checklist
 
 - [ ] `e2e/poms/{feature}.page.ts` — POM updated with new methods (or new POM created)
 - [ ] `e2e/test-data/{feature}.json` — Test data (created or updated)
-- [ ] `e2e/tests/acceptance/{TICKET}-{description}.spec.ts` — Spec file
+- [ ] `e2e/tests/handover/{TICKET}-{description}.spec.ts` — Spec file
 - [ ] Filename includes ticket key prefix
 - [ ] `test.describe` includes ticket key
 - [ ] All POM methods have JSDoc
-- [ ] Tests pass: `npx playwright test --project="chromium:acceptance" {TICKET}-{description}.spec.ts`
+- [ ] Tests pass: `npx playwright test --project="chromium:handover" {TICKET}-{description}.spec.ts`
 
 ---
 
-## 5. Promoting Acceptance Tests
+## 5. Promoting Handover Tests
 
-Move a completed acceptance test from `tests/acceptance/` to `tests/regression/` or `tests/smoke/`.
+Move a completed handover test from `tests/handover/` to `tests/regression/` or `tests/smoke/`.
 
 ---
 
 ### Promotion Workflow
 
-1. **Locate the acceptance test** — search `e2e/tests/acceptance/` for the ticket key or file path
+1. **Locate the handover test** — search `e2e/tests/handover/` for the ticket key or file path
 2. **Determine the target suite** — regression (default) or smoke (if user specifies)
 3. **Check for an existing spec** in the target directory for the same feature
    - If one exists, merge the tests into the existing `test.describe` block
    - If not, create a new spec file
 4. **Apply the promotion changes** (see checklist below)
-5. **Delete the original acceptance spec** from `tests/acceptance/`
+5. **Delete the original handover spec** from `tests/handover/`
 6. **Run the test** in its new location:
    ```bash
    npx playwright test --project="chromium:regression" {feature}.spec.ts
@@ -1460,7 +1460,7 @@ Move a completed acceptance test from `tests/acceptance/` to `tests/regression/`
 Remove the ticket key prefix:
 
 ```
-BEFORE: e2e/tests/acceptance/PROJ-456-bulk-export.spec.ts
+BEFORE: e2e/tests/handover/PROJ-456-bulk-export.spec.ts
 AFTER:  e2e/tests/regression/bulk-export.spec.ts
 ```
 
@@ -1504,7 +1504,7 @@ npx playwright test --project="*:regression" {feature}.spec.ts
 
 #### 5. Delete the Original
 
-Remove the acceptance spec from `tests/acceptance/` after confirming the promoted version passes.
+Remove the handover spec from `tests/handover/` after confirming the promoted version passes.
 
 ---
 
@@ -1515,16 +1515,16 @@ Remove the acceptance spec from `tests/acceptance/` after confirming the promote
 | Feature is permanent, no existing regression spec | Promote to `tests/regression/{feature}.spec.ts` |
 | Feature is permanent, regression spec already exists | Merge tests into the existing regression spec |
 | Feature is on the critical path | Promote to `tests/smoke/{feature}.spec.ts` |
-| Feature is fully covered by existing tests | Delete the acceptance spec |
-| Feature was reverted | Delete the acceptance spec |
+| Feature is fully covered by existing tests | Delete the handover spec |
+| Feature was reverted | Delete the handover spec |
 
 ---
 
 ### Promotion Example
 
-#### Before (acceptance)
+#### Before (handover)
 
-File: `e2e/tests/acceptance/MANT-123-vault-bulk-delete.spec.ts`
+File: `e2e/tests/handover/MANT-123-vault-bulk-delete.spec.ts`
 
 ```typescript
 import { test } from '../../fixtures/base';
@@ -1582,7 +1582,7 @@ test.describe('Vault Tests', () => {
 });
 ```
 
-Original file `e2e/tests/acceptance/MANT-123-vault-bulk-delete.spec.ts` is deleted.
+Original file `e2e/tests/handover/MANT-123-vault-bulk-delete.spec.ts` is deleted.
 
 ---
 
@@ -1615,7 +1615,7 @@ e2e/
 │   └── base.page.ts
 ├── test-data/
 ├── tests/
-│   ├── acceptance/
+│   ├── handover/
 │   ├── regression/
 │   └── smoke/
 ├── .auth/                   # git-ignored, holds saved session state
@@ -1733,10 +1733,10 @@ export default defineConfig({
             testDir: './tests/regression',
         },
         {
-            name: 'chromium:acceptance',
+            name: 'chromium:handover',
             use: { ...devices['Desktop Chrome'], storageState: authFile },
             dependencies: ['setup'],
-            testDir: './tests/acceptance',
+            testDir: './tests/handover',
         },
         {
             name: 'chromium:smoke',
@@ -1753,10 +1753,10 @@ export default defineConfig({
             testDir: './tests/regression',
         },
         {
-            name: 'firefox:acceptance',
+            name: 'firefox:handover',
             use: { ...devices['Desktop Firefox'], storageState: authFile },
             dependencies: ['setup'],
-            testDir: './tests/acceptance',
+            testDir: './tests/handover',
         },
         {
             name: 'firefox:smoke',
@@ -1773,10 +1773,10 @@ export default defineConfig({
             testDir: './tests/regression',
         },
         {
-            name: 'webkit:acceptance',
+            name: 'webkit:handover',
             use: { ...devices['Desktop Safari'], storageState: authFile },
             dependencies: ['setup'],
-            testDir: './tests/acceptance',
+            testDir: './tests/handover',
         },
         {
             name: 'webkit:smoke',
@@ -1793,10 +1793,10 @@ export default defineConfig({
             testDir: './tests/regression',
         },
         {
-            name: 'mobile-chrome:acceptance',
+            name: 'mobile-chrome:handover',
             use: { ...devices['Pixel 5'], storageState: authFile },
             dependencies: ['setup'],
-            testDir: './tests/acceptance',
+            testDir: './tests/handover',
         },
         {
             name: 'mobile-chrome:smoke',
@@ -1813,10 +1813,10 @@ export default defineConfig({
             testDir: './tests/regression',
         },
         {
-            name: 'mobile-safari:acceptance',
+            name: 'mobile-safari:handover',
             use: { ...devices['iPhone 12'], storageState: authFile },
             dependencies: ['setup'],
-            testDir: './tests/acceptance',
+            testDir: './tests/handover',
         },
         {
             name: 'mobile-safari:smoke',
@@ -2070,4 +2070,4 @@ setup('authenticate', async ({ page }) => {
 - Use the two-layer env loading pattern (`getEnvConfig()`, `getBaseUrl()`, etc.)
 - Auth file path must come from `AUTH_FILE` env var via `getAuthFilePath()`
 - All five browsers must be configured in `playwright.config.ts`
-- All three suites (regression, acceptance, smoke) must be configured
+- All three suites (regression, handover, smoke) must be configured

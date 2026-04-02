@@ -5,7 +5,7 @@ All notable changes to TestSkills are documented here.
 ## [1.0.0] - 2026-03-31
 
 ### Added
-- 6 Playwright E2E testing skills: `e2e-test-conventions`, `e2e-test-suite-init`, `create-pom`, `create-regression-test`, `create-acceptance-test`, `promote-acceptance-test`
+- 6 Playwright E2E testing skills: `e2e-test-conventions`, `e2e-test-suite-init`, `create-pom`, `create-regression-test`, `create-handover-test`, `promote-handover-test`
 - Multi-agent support: Claude Code, Codex, Cursor, Antigravity, Gemini CLI
 - Agent-specific adaptations in `agents/` directory
 - Generic `INSTRUCTIONS.md` for any agent

@@ -61,10 +61,10 @@ export default defineConfig({
             testDir: './tests/regression',
         },
         {
-            name: 'chromium:acceptance',
+            name: 'chromium:handover',
             use: { ...devices['Desktop Chrome'], storageState: authFile },
             dependencies: ['setup'],
-            testDir: './tests/acceptance',
+            testDir: './tests/handover',
         },
         {
             name: 'chromium:smoke',

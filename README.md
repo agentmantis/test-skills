@@ -5,7 +5,7 @@
 
 # TestSkills
 
-> Agent skills that turn AI coding assistants into senior-level SDETs — writing production-grade Playwright E2E tests, scaffolding projects, generating Page Object Models, and managing the full test lifecycle from acceptance through regression.
+> Agent skills that turn AI coding assistants into senior-level SDETs — writing production-grade Playwright E2E tests, scaffolding projects, generating Page Object Models, and managing the full test lifecycle from handover through regression.
 
 Install once, and your agent knows how to structure, write, and maintain end-to-end tests the way a senior SDET would. Skills follow the open [Agent Skills](https://agentskills.io) standard and work with 40+ AI coding agents.
 
@@ -21,7 +21,7 @@ This leaves QA as the bottleneck.
 TestSkills bridges that gap by teaching agents how to:
 - structure test suites correctly
 - write stable Playwright tests
-- manage the lifecycle from acceptance → regression
+- manage the lifecycle from handover → regression
 
 So speed doesn't come at the cost of confidence.
 
@@ -45,24 +45,24 @@ Then ask your agent:
 > Set up an e2e test suite for my project
 > Create a page object for the login page
 > Write a regression test for the vault feature
-> Write an acceptance test for MANT-456
+> Write a handover test for MANT-456
 > Promote the MANT-456 test to regression
 ```
 
-In Claude Code, skills also register as slash commands: `/e2e-test-suite-init`, `/create-pom`, `/create-regression-test`, `/create-acceptance-test`, `/promote-acceptance-test`.
+In Claude Code, skills also register as slash commands: `/e2e-test-suite-init`, `/create-pom`, `/create-regression-test`, `/create-handover-test`, `/promote-handover-test`.
 
 ## Before vs After
 
 Without TestSkills:
 - inconsistent test structure
 - brittle Playwright tests
-- unclear promotion from acceptance → regression
+- unclear promotion from handover → regression
 - QA bottlenecks as AI accelerates delivery
 
 With TestSkills:
 - standardised test architecture
 - repeatable Page Object Models
-- lifecycle-driven testing (acceptance → regression)
+- lifecycle-driven testing (handover → regression)
 - agents that behave like senior SDETs
 
 ## Skills
@@ -73,8 +73,8 @@ With TestSkills:
 | `e2e-test-suite-init` | Task | `/e2e-test-suite-init [name]` | Scaffolds a complete `e2e/` directory with config, base classes, fixtures, and helpers |
 | `create-pom` | Task | `/create-pom [page]` | Creates a Page Object Model with lifecycle methods, locators, JSDoc, and comment banners |
 | `create-regression-test` | Task | `/create-regression-test [feature]` | Scaffolds a regression or smoke spec with test data JSON, fixtures, and beforeAll cleanup |
-| `create-acceptance-test` | Task | `/create-acceptance-test [TICKET] [desc]` | Creates a ticket-driven acceptance test with proper naming and promotion lifecycle |
-| `promote-acceptance-test` | Task | `/promote-acceptance-test [TICKET]` | Promotes an acceptance test to the regression or smoke suite |
+| `create-handover-test` | Task | `/create-handover-test [TICKET] [desc]` | Creates a ticket-driven handover test with proper naming and promotion lifecycle |
+| `promote-handover-test` | Task | `/promote-handover-test [TICKET]` | Promotes a handover test to the regression or smoke suite |
 
 Each skill is **self-contained** and can be installed independently with `--skill <name>`. The `e2e-test-conventions` reference skill is loaded automatically whenever any task skill runs.
 
@@ -87,8 +87,8 @@ e2e-test-conventions (auto-loaded — always active)
   → e2e-test-suite-init (run once per project)
     → create-pom (per page/view)
     → create-regression-test (per feature)
-    → create-acceptance-test (per ticket)
-      → promote-acceptance-test (when ticket is done)
+    → create-handover-test (per ticket)
+      → promote-handover-test (when ticket is done)
 ```
 
 ## Opinionated by design
@@ -185,10 +185,10 @@ TestSkills/
 │   ├── create-regression-test/      #   Generate a regression/smoke spec
 │   │   ├── SKILL.md
 │   │   └── references/
-│   ├── create-acceptance-test/      #   Generate a ticket-driven spec
+│   ├── create-handover-test/      #   Generate a ticket-driven spec
 │   │   ├── SKILL.md
 │   │   └── references/
-│   └── promote-acceptance-test/     #   Promote acceptance → regression/smoke
+│   └── promote-handover-test/     #   Promote handover → regression/smoke
 │       └── SKILL.md
 ├── agents/                          # Agent-specific adaptations
 │   ├── codex/skills/                #   Codex format (SKILL.md + openai.yaml)

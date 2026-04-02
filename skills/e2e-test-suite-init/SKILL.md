@@ -35,7 +35,7 @@ e2e/
 │   └── base.page.ts
 ├── test-data/
 ├── tests/
-│   ├── acceptance/
+│   ├── handover/
 │   ├── regression/
 │   └── smoke/
 ├── .auth/                   # git-ignored, holds saved session state
@@ -126,4 +126,4 @@ After generating all files, tell the user:
 - Use the two-layer env loading pattern (`getEnvConfig()`, `getBaseUrl()`, etc.)
 - Auth file path must come from `AUTH_FILE` env var via `getAuthFilePath()`
 - All five browsers must be configured in `playwright.config.ts`
-- All three suites (regression, acceptance, smoke) must be configured
+- All three suites (regression, handover, smoke) must be configured

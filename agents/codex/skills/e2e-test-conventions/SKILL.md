@@ -34,7 +34,7 @@ e2e/
 │   └── base.page.ts         # Abstract base class -- all POMs extend this
 ├── test-data/               # External test data (JSON files)
 ├── tests/                   # Test specs organised by suite
-│   ├── acceptance/          # Ticket-driven acceptance tests (temporary)
+│   ├── handover/          # Ticket-driven handover tests (temporary)
 │   ├── regression/          # Full regression tests (permanent)
 │   └── smoke/               # Quick critical-path checks
 ├── playwright.config.ts
@@ -79,7 +79,7 @@ JSON files containing test data for each feature. Named to match the correspondi
 Test specs organised into three suites:
 
 - **`regression/`** -- Permanent tests that run on every build. Full feature coverage.
-- **`acceptance/`** -- Temporary tests tied to specific tickets. Promoted to regression or deleted when the ticket is done.
+- **`handover/`** -- Temporary tests tied to specific tickets. Promoted to regression or deleted when the ticket is done.
 - **`smoke/`** -- Quick sanity checks covering the critical path only.
 
 ---
@@ -95,7 +95,7 @@ The Playwright config defines projects using `{browser}:{suite}` naming:
 | Suite | Directory | Purpose | Lifecycle |
 | ----- | --------- | ------- | --------- |
 | `regression` | `tests/regression/` | Full regression | Permanent |
-| `acceptance` | `tests/acceptance/` | Ticket-driven acceptance | Temporary -- promote or delete |
+| `handover` | `tests/handover/` | Ticket-driven handover | Temporary -- promote or delete |
 | `smoke` | `tests/smoke/` | Critical-path sanity | Permanent |
 
 Every project depends on the `setup` project which handles authentication.
@@ -119,7 +119,7 @@ npx playwright test --project="firefox:*"              # One browser, all suites
 | Page Object Model | `{feature}.page.ts` in `poms/` | `dashboard.page.ts` |
 | Regression spec | `{feature}.spec.ts` in `tests/regression/` | `dashboard.spec.ts` |
 | Smoke spec | `{feature}.spec.ts` in `tests/smoke/` | `dashboard.spec.ts` |
-| Acceptance spec | `{TICKET}-{description}.spec.ts` in `tests/acceptance/` | `PROJ-123-bulk-delete.spec.ts` |
+| Handover spec | `{TICKET}-{description}.spec.ts` in `tests/handover/` | `PROJ-123-bulk-delete.spec.ts` |
 | Test data | `{feature}.json` in `test-data/` | `dashboard.json` |
 
 The `{feature}` name **must match** across POM, spec, and test-data files.

@@ -99,7 +99,7 @@ The skills assume the standard folder layout described in `e2e-test-conventions`
 
 - POM directory (default: `e2e/poms/`)
 - Test data directory (default: `e2e/test-data/`)
-- Test suite directories (default: `e2e/tests/regression/`, `e2e/tests/acceptance/`, `e2e/tests/smoke/`)
+- Test suite directories (default: `e2e/tests/regression/`, `e2e/tests/handover/`, `e2e/tests/smoke/`)
 - Fixture location (default: `e2e/fixtures/base.ts`)
 - Auth state file location via the `AUTH_FILE` environment variable
 

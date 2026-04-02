@@ -1,6 +1,6 @@
-# Acceptance Spec Template
+# Handover Spec Template
 
-Copy and adapt this template when creating a new ticket-driven acceptance test.
+Copy and adapt this template when creating a new ticket-driven handover test.
 
 ```typescript
 import { test } from '../../fixtures/base';
@@ -63,10 +63,10 @@ test.describe('{TICKET}: {Short Description}', () => {
 ## Filename
 
 ```
-e2e/tests/acceptance/{TICKET}-{short-description}.spec.ts
+e2e/tests/handover/{TICKET}-{short-description}.spec.ts
 ```
 
-Example: `e2e/tests/acceptance/PROJ-456-bulk-export.spec.ts`
+Example: `e2e/tests/handover/PROJ-456-bulk-export.spec.ts`
 
 ## Promotion Reminder
 
@@ -74,4 +74,4 @@ When this ticket is Done, this test must be:
 1. **Promoted** to `tests/regression/` or `tests/smoke/` (rename to drop ticket prefix)
 2. **Deleted** if already covered by existing tests
 
-Use the `promote-acceptance-test` skill when ready.
+Use `/promote-handover-test {TICKET}` when ready.

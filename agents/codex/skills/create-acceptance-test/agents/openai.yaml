@@ -1,4 +1,0 @@
-interface:
-  display_name: "Create Acceptance Test"
-  short_description: "Creates a ticket-driven acceptance test for a Playwright E2E test suite"
-  default_prompt: "Use $create-acceptance-test to create an acceptance test for the specified ticket"

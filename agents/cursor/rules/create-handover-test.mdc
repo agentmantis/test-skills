@@ -1,12 +1,11 @@
 ---
-name: create-acceptance-test
-description: |
-  Creates a ticket-driven acceptance test for a Playwright E2E test suite. Names the test with the ticket prefix, places it in the acceptance test directory, and follows the promotion lifecycle.
+description: Creates a ticket-driven handover test for a Playwright E2E test suite. Use when asked to write a handover test, ticket test, functional test, or test for a specific ticket number.
+globs: ["e2e/tests/handover/**/*.spec.ts"]
 ---
 
-# Create Acceptance Test
+# Create Handover Test
 
-Generate a ticket-driven acceptance test that validates specific acceptance criteria.
+Generate a ticket-driven handover test that validates specific acceptance criteria.
 
 ---
 
@@ -15,12 +14,12 @@ Generate a ticket-driven acceptance test that validates specific acceptance crit
 1. **Parse the ticket key and description** from the user's request (e.g., `PROJ-456 bulk export`)
 2. **Check if a POM exists** for the page under test in `e2e/poms/`
    - If yes, read it and add any new methods needed for this ticket's acceptance criteria
-   - If no, create one first using the `create-pom` skill
-3. **Check if test data exists** -- create or update as needed
-4. **Create the spec file** in `e2e/tests/acceptance/`
+   - If no, create one first using the create-pom pattern
+3. **Check if test data exists** — create or update as needed
+4. **Create the spec file** in `e2e/tests/handover/`
 5. **Run the test** to verify it passes:
    ```bash
-   npx playwright test --project="chromium:acceptance" {TICKET}-{description}.spec.ts
+   npx playwright test --project="chromium:handover" {TICKET}-{description}.spec.ts
    ```
 
 ---
@@ -33,8 +32,8 @@ Generate a ticket-driven acceptance test that validates specific acceptance crit
 {TICKET}-{short-description}.spec.ts
 ```
 
-- `{TICKET}` -- The ticket key exactly as it appears in the tracker (e.g., `PROJ-456`, `MANT-123`)
-- `{short-description}` -- Brief kebab-case summary (NOT the full ticket title)
+- `{TICKET}` — The ticket key exactly as it appears in the tracker (e.g., `PROJ-456`, `MANT-123`)
+- `{short-description}` — Brief kebab-case summary (NOT the full ticket title)
 
 Examples:
 - `PROJ-456-bulk-export.spec.ts`
@@ -89,7 +88,7 @@ test.describe('PROJ-456: Bulk Export', () => {
 });
 ```
 
-### Acceptance Spec Template
+### Full Handover Spec Template
 
 ```typescript
 import { test } from '../../fixtures/base';
@@ -140,7 +139,7 @@ test.describe('{TICKET}: {Short Description}', () => {
 });
 ```
 
-#### Placeholders
+#### Template Placeholders
 
 | Placeholder | Example |
 | ----------- | ------- |
@@ -149,22 +148,14 @@ test.describe('{TICKET}: {Short Description}', () => {
 | `{Feature}` | `Vault` (PascalCase) |
 | `{feature}` | `vault` (lowercase) |
 
-#### Filename
-
-```
-e2e/tests/acceptance/{TICKET}-{short-description}.spec.ts
-```
-
-Example: `e2e/tests/acceptance/PROJ-456-bulk-export.spec.ts`
-
 ---
 
 ## POM Rules
 
-Acceptance tests follow **all** the same POM rules as regression/smoke tests:
+Handover tests follow **all** the same POM rules as regression/smoke tests:
 
 - **Use the existing POM** for the page under test
-- If the ticket requires new interactions, **add methods to the existing POM** -- do NOT create a second POM for the same page
+- If the ticket requires new interactions, **add methods to the existing POM** — do NOT create a second POM for the same page
 - Only create a **new POM** if the ticket introduces an entirely new page
 - All new POM methods must have full JSDoc with Steps and @param tags
 
@@ -173,16 +164,16 @@ Acceptance tests follow **all** the same POM rules as regression/smoke tests:
 ## All Standard Rules Apply
 
 - Import `test` from custom fixtures, not from `@playwright/test`
-- No raw `page` calls in specs -- all interaction through POMs
-- Every test is independent -- creates its own data, navigates independently
-- No hardcoded test data -- use external JSON via the testData fixture
+- No raw `page` calls in specs — all interaction through POMs
+- Every test is independent — creates its own data, navigates independently
+- No hardcoded test data — use external JSON via the testData fixture
 - beforeAll uses manual browser context with storageState for cleanup
 
 ---
 
 ## Promotion Lifecycle
 
-Acceptance tests are **temporary by design**. After the ticket is Done:
+Handover tests are **temporary by design**. After the ticket is Done:
 
 | Action | When |
 | ------ | ---- |
@@ -190,22 +181,20 @@ Acceptance tests are **temporary by design**. After the ticket is Done:
 | **Promote to smoke** | Feature is on the critical path |
 | **Delete** | Already covered by existing tests, or feature was reverted |
 
-Use the `promote-acceptance-test` skill when ready to promote.
-
 ### Staleness Policy
 
-- Review `tests/acceptance/` after every sprint/release
+- Review `tests/handover/` after every sprint/release
 - Any spec whose ticket is Done/Closed should be promoted or deleted
-- Never leave acceptance tests running indefinitely
+- Never leave handover tests running indefinitely
 
 ---
 
 ## File Checklist
 
-- [ ] `e2e/poms/{feature}.page.ts` -- POM updated with new methods (or new POM created)
-- [ ] `e2e/test-data/{feature}.json` -- Test data (created or updated)
-- [ ] `e2e/tests/acceptance/{TICKET}-{description}.spec.ts` -- Spec file
+- [ ] `e2e/poms/{feature}.page.ts` — POM updated with new methods (or new POM created)
+- [ ] `e2e/test-data/{feature}.json` — Test data (created or updated)
+- [ ] `e2e/tests/handover/{TICKET}-{description}.spec.ts` — Spec file
 - [ ] Filename includes ticket key prefix
 - [ ] `test.describe` includes ticket key
 - [ ] All POM methods have JSDoc
-- [ ] Tests pass: `npx playwright test --project="chromium:acceptance" {TICKET}-{description}.spec.ts`
+- [ ] Tests pass: `npx playwright test --project="chromium:handover" {TICKET}-{description}.spec.ts`
