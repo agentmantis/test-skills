@@ -33,7 +33,7 @@ JSON files containing test data for each feature. Named to match the correspondi
 Test specs organised into three suites:
 
 - **`regression/`** — Permanent tests that run on every build. Full feature coverage.
-- **`acceptance/`** — Temporary tests tied to specific tickets. Promoted to regression or deleted when the ticket is done.
+- **`handover/`** — Temporary tests tied to specific tickets. Promoted to regression or deleted when the ticket is done.
 - **`smoke/`** — Quick sanity checks covering the critical path only.
 
 ### Configuration Files

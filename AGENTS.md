@@ -9,7 +9,7 @@ This repository contains Playwright E2E testing skills for AI coding agents. The
 Core conventions loaded automatically when working with E2E tests. Covers:
 
 - **Project structure**: `e2e/` directory with `auth/`, `fixtures/`, `helpers/`, `poms/`, `test-data/`, `tests/`
-- **Test suites**: regression (permanent), acceptance (ticket-driven, temporary), smoke (critical path)
+- **Test suites**: regression (permanent), handover (ticket-driven, temporary), smoke (critical path)
 - **Browser matrix**: Playwright config uses `{browser}:{suite}` naming (e.g., `chromium:regression`)
 - **Naming**: POMs use `{feature}.page.ts`, specs use `{feature}.spec.ts`, data uses `{feature}.json`
 - **Selectors**: Priority order — `getByRole()` > `getByLabel()` > `getByText()` > `getByPlaceholder()` > `locator()`
@@ -46,18 +46,18 @@ Scaffolds a regression or smoke test with:
 - Custom fixture integration for typed test data
 - All page interaction through POMs (no raw `page` calls in specs)
 
-### create-acceptance-test (Task — `/create-acceptance-test [TICKET] [description]`)
+### create-handover-test (Task — `/create-handover-test [TICKET] [description]`)
 
-Creates a ticket-driven acceptance test with:
+Creates a ticket-driven handover test with:
 
 - Ticket-prefixed filename: `{TICKET}-{description}.spec.ts`
 - Ticket key in `test.describe` block for traceability
 - Same structural rules as regression tests
 - Awareness of promotion lifecycle (temporary by design)
 
-### promote-acceptance-test (Task — `/promote-acceptance-test [TICKET]`)
+### promote-handover-test (Task — `/promote-handover-test [TICKET]`)
 
-Promotes a completed acceptance test to regression or smoke:
+Promotes a completed handover test to regression or smoke:
 
 - Removes ticket prefix from filename
 - Updates `test.describe` block

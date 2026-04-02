@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Handover Test"
+  short_description: "Creates a ticket-driven handover test for a Playwright E2E test suite"
+  default_prompt: "Use $create-handover-test to create a handover test for the specified ticket"

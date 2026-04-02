@@ -34,8 +34,8 @@ ALL_SKILLS=(
     e2e-test-suite-init
     create-pom
     create-regression-test
-    create-acceptance-test
-    promote-acceptance-test
+    create-handover-test
+    promote-handover-test
 )
 
 # Parse arguments
@@ -84,8 +84,8 @@ Available skills:
   e2e-test-suite-init      Scaffold the e2e/ directory
   create-pom               Create a Page Object Model
   create-regression-test   Create a regression/smoke test
-  create-acceptance-test   Create a ticket-driven test
-  promote-acceptance-test  Promote an acceptance test
+  create-handover-test   Create a ticket-driven test
+  promote-handover-test  Promote a handover test
 HELP
             exit 0 ;;
         *)
@@ -263,7 +263,7 @@ if ! $DRY_RUN; then
     echo "  /e2e-test-suite-init [project-name]              Scaffold the e2e/ directory"
     echo "  /create-pom [page-name]                          Create a Page Object Model"
     echo "  /create-regression-test [feature]                Create a regression/smoke test"
-    echo "  /create-acceptance-test [TICKET] [desc]          Create a ticket-driven test"
-    echo "  /promote-acceptance-test [TICKET]                Promote an acceptance test"
+    echo "  /create-handover-test [TICKET] [desc]          Create a ticket-driven test"
+    echo "  /promote-handover-test [TICKET]                Promote a handover test"
     echo "  e2e-test-conventions                             (auto-loaded reference)"
 fi

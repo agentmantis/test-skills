@@ -29,7 +29,7 @@ e2e/
 │   └── base.page.ts
 ├── test-data/
 ├── tests/
-│   ├── acceptance/
+│   ├── handover/
 │   ├── regression/
 │   └── smoke/
 ├── .auth/                   # git-ignored, holds saved session state
@@ -76,10 +76,10 @@ export default defineConfig({
             testDir: './tests/regression',
         },
         {
-            name: 'chromium:acceptance',
+            name: 'chromium:handover',
             use: { ...devices['Desktop Chrome'], storageState: authFile },
             dependencies: ['setup'],
-            testDir: './tests/acceptance',
+            testDir: './tests/handover',
         },
         {
             name: 'chromium:smoke',
@@ -96,10 +96,10 @@ export default defineConfig({
             testDir: './tests/regression',
         },
         {
-            name: 'firefox:acceptance',
+            name: 'firefox:handover',
             use: { ...devices['Desktop Firefox'], storageState: authFile },
             dependencies: ['setup'],
-            testDir: './tests/acceptance',
+            testDir: './tests/handover',
         },
         {
             name: 'firefox:smoke',
@@ -116,10 +116,10 @@ export default defineConfig({
             testDir: './tests/regression',
         },
         {
-            name: 'webkit:acceptance',
+            name: 'webkit:handover',
             use: { ...devices['Desktop Safari'], storageState: authFile },
             dependencies: ['setup'],
-            testDir: './tests/acceptance',
+            testDir: './tests/handover',
         },
         {
             name: 'webkit:smoke',
@@ -136,10 +136,10 @@ export default defineConfig({
             testDir: './tests/regression',
         },
         {
-            name: 'mobile-chrome:acceptance',
+            name: 'mobile-chrome:handover',
             use: { ...devices['Pixel 5'], storageState: authFile },
             dependencies: ['setup'],
-            testDir: './tests/acceptance',
+            testDir: './tests/handover',
         },
         {
             name: 'mobile-chrome:smoke',
@@ -156,10 +156,10 @@ export default defineConfig({
             testDir: './tests/regression',
         },
         {
-            name: 'mobile-safari:acceptance',
+            name: 'mobile-safari:handover',
             use: { ...devices['iPhone 12'], storageState: authFile },
             dependencies: ['setup'],
-            testDir: './tests/acceptance',
+            testDir: './tests/handover',
         },
         {
             name: 'mobile-safari:smoke',
@@ -470,4 +470,4 @@ After generating all files, tell the user:
 - Use the two-layer env loading pattern (`getEnvConfig()`, `getBaseUrl()`, etc.)
 - Auth file path MUST come from `AUTH_FILE` env var via `getAuthFilePath()`
 - All five browsers MUST be configured in `playwright.config.ts`
-- All three suites (regression, acceptance, smoke) MUST be configured
+- All three suites (regression, handover, smoke) MUST be configured
