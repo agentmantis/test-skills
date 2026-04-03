@@ -37,7 +37,7 @@ e2e/
 │   └── base.page.ts         # Abstract base class — all POMs extend this
 ├── test-data/               # External test data (JSON files)
 ├── tests/                   # Test specs organised by suite
-│   ├── handover/          # Ticket-driven handover tests (temporary)
+│   ├── handover/            # Ticket-driven handover tests (temporary)
 │   ├── regression/          # Full regression tests (permanent)
 │   └── smoke/               # Quick critical-path checks
 ├── playwright.config.ts
