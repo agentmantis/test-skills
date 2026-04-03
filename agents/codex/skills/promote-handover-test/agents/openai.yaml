@@ -1,4 +1,0 @@
-interface:
-  display_name: "Promote Handover Test"
-  short_description: "Promotes a handover test to the regression or smoke test suite"
-  default_prompt: "Use $promote-handover-test to promote the specified handover test to regression or smoke"

@@ -1,4 +1,4 @@
-# Contributing to TestSkills
+# Contributing to test-skills
 
 Thanks for your interest in contributing! This guide covers how to add new skills, modify existing ones, and submit changes.
 
@@ -46,27 +46,19 @@ Before submitting a skill:
 
 1. Create `skills/<skill-name>/SKILL.md` following the format above.
 2. Add reference files in `skills/<skill-name>/references/` if needed.
-3. Create agent-specific adaptations:
-   - `agents/codex/skills/<skill-name>/SKILL.md` + `agents/openai.yaml`
-   - `agents/cursor/rules/<skill-name>.mdc`
-   - `agents/antigravity/workflows/<skill-name>.md`
-4. Update `agents/generic/INSTRUCTIONS.md` to include the new skill.
-5. Update `AGENTS.md` to include the new skill.
-6. Update the skills table in `README.md`.
-7. Add an entry to `CHANGELOG.md`.
+3. Update the skills table in `README.md`.
+4. Add an entry to `CHANGELOG.md`.
 
 ## Modifying an Existing Skill
 
-1. Edit the canonical source in `skills/<skill-name>/`.
-2. Propagate changes to all agent adaptations in `agents/`.
-3. Update `CHANGELOG.md`.
+1. Edit the skill in `skills/<skill-name>/`.
+2. Update `CHANGELOG.md`.
 
 ## Submitting Changes
 
 1. Fork the repo and create a feature branch.
 2. Make your changes following the guidelines above.
-3. Test the install script: `./install.sh claude-code --dry-run`
-4. Submit a pull request with a clear description of what changed and why.
+3. Submit a pull request with a clear description of what changed and why.
 
 ## Code of Conduct
 

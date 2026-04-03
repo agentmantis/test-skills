@@ -1,4 +1,0 @@
-interface:
-  display_name: "E2E Test Suite Init"
-  short_description: "Scaffolds a complete Playwright E2E test suite from scratch"
-  default_prompt: "Use $e2e-test-suite-init to scaffold a new Playwright E2E test suite for the project"
