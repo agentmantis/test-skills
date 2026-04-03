@@ -28,15 +28,15 @@ So speed doesn't come at the cost of confidence.
 ## Quick Start
 
 ```bash
-npx skills add AgentMantis/TestSkills
+npx skills add AgentMantis/test-skills
 ```
 
 Or install for a specific agent:
 
 ```bash
-npx skills add AgentMantis/TestSkills --agent claude-code
-npx skills add AgentMantis/TestSkills --agent cursor
-npx skills add AgentMantis/TestSkills --skill create-pom   # single skill only
+npx skills add AgentMantis/test-skills --agent claude-code
+npx skills add AgentMantis/test-skills --agent cursor
+npx skills add AgentMantis/test-skills --skill create-pom   # single skill only
 ```
 
 Then ask your agent:
@@ -104,18 +104,7 @@ Because AI-generated tests are only useful if they can be trusted.
 
 ## Supported Agents
 
-Skills follow the open [Agent Skills](https://agentskills.io) standard and work with **40+ AI coding agents** via `npx skills add`, including:
-
-| Agent | `npx skills add` | `install.sh` alternative |
-|-------|-------------------|--------------------------|
-| **Claude Code** | `--agent claude-code` | `./install.sh claude-code` |
-| **Codex** (OpenAI) | `--agent codex` | `./install.sh codex` |
-| **Cursor** | `--agent cursor` | `./install.sh cursor` |
-| **Antigravity** | `--agent antigravity` | `./install.sh antigravity` |
-| **Gemini CLI** | `--agent gemini-cli` | `./install.sh gemini-cli` |
-| **GitHub Copilot** | `--agent github-copilot` | `./install.sh --target <dir>` |
-| **Augment** | `--agent augment` | `./install.sh --target <dir>` |
-| **Windsurf, Roo, 30+ more** | `--agent <name>` | `./install.sh --target <dir>` |
+Skills follow the open [Agent Skills](https://agentskills.io) standard and work with **40+ AI coding agents** via `npx skills add`, including Claude Code, Codex, Cursor, Antigravity, GitHub Copilot, Augment, Gemini CLI, Windsurf, Roo, and more.
 
 <details>
 <summary><strong>Installation options</strong></summary>
@@ -124,45 +113,26 @@ Skills follow the open [Agent Skills](https://agentskills.io) standard and work 
 
 ```bash
 # Install all skills (auto-detects your agent)
-npx skills add AgentMantis/TestSkills
+npx skills add AgentMantis/test-skills
 
 # Target a specific agent
-npx skills add AgentMantis/TestSkills --agent claude-code
+npx skills add AgentMantis/test-skills --agent claude-code
 
 # Install a single skill
-npx skills add AgentMantis/TestSkills --skill create-pom
+npx skills add AgentMantis/test-skills --skill create-pom
 
 # Install globally (available in all projects)
-npx skills add AgentMantis/TestSkills -g
+npx skills add AgentMantis/test-skills -g
 
 # List available skills before installing
-npx skills add AgentMantis/TestSkills --list
-```
-
-### Alternative: `install.sh`
-
-Clone the repo and use the bundled installer for more control:
-
-```bash
-git clone https://github.com/AgentMantis/TestSkills.git
-cd TestSkills
-
-./install.sh claude-code                        # Project-level
-./install.sh claude-code --global               # Personal-level (~/.claude/skills/)
-./install.sh claude-code --skill create-pom     # Single skill
-./install.sh claude-code --dry-run              # Preview without installing
-./install.sh claude-code --uninstall            # Remove installed skills
-./install.sh --help                             # Show all options
+npx skills add AgentMantis/test-skills --list
 ```
 
 ### Manual Installation
 
 ```bash
-cp -r skills/* ~/.claude/skills/                           # Claude Code (personal)
-cp -r skills/* .claude/skills/                             # Claude Code (project)
-cp -r agents/codex/skills/* .agents/skills/                # Codex
-cp agents/cursor/rules/*.mdc .cursor/rules/                # Cursor
-cp agents/antigravity/workflows/*.md .agent/workflows/     # Antigravity
+cp -r skills/* ~/.claude/skills/      # Claude Code (personal)
+cp -r skills/* .claude/skills/        # Claude Code (project)
 ```
 
 </details>
@@ -171,36 +141,18 @@ cp agents/antigravity/workflows/*.md .agent/workflows/     # Antigravity
 <summary><strong>Repository structure</strong></summary>
 
 ```
-TestSkills/
-├── skills/                          # Canonical skill sources (Claude Code format)
+test-skills/
+├── skills/                          # Skill sources (SKILL.md + references/)
 │   ├── e2e-test-conventions/        #   Reference skill (auto-loaded)
-│   │   ├── SKILL.md
-│   │   └── references/
 │   ├── e2e-test-suite-init/         #   Scaffold a new e2e/ directory
-│   │   ├── SKILL.md
-│   │   └── references/
 │   ├── create-pom/                  #   Generate a Page Object Model
-│   │   ├── SKILL.md
-│   │   └── references/
 │   ├── create-regression-test/      #   Generate a regression/smoke spec
-│   │   ├── SKILL.md
-│   │   └── references/
-│   ├── create-handover-test/      #   Generate a ticket-driven spec
-│   │   ├── SKILL.md
-│   │   └── references/
-│   └── promote-handover-test/     #   Promote handover → regression/smoke
-│       └── SKILL.md
-├── agents/                          # Agent-specific adaptations
-│   ├── codex/skills/                #   Codex format (SKILL.md + openai.yaml)
-│   ├── cursor/rules/                #   Cursor .mdc rule files
-│   ├── antigravity/workflows/       #   Antigravity workflow .md files
-│   └── generic/                     #   Single INSTRUCTIONS.md for any agent
+│   ├── create-handover-test/        #   Generate a ticket-driven spec
+│   └── promote-handover-test/       #   Promote handover → regression/smoke
 ├── docs/
 │   └── CUSTOMIZATION.md             # Adapt skills to your project
-├── AGENTS.md                        # Codex-compatible flat instructions
 ├── CONTRIBUTING.md                  # How to add or modify skills
 ├── CHANGELOG.md                     # Release history
-├── install.sh                       # Multi-agent installer
 ├── LICENSE                          # MIT
 └── README.md
 ```
