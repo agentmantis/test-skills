@@ -10,3 +10,6 @@ Thumbs.db
 
 # Node (if install script uses npm)
 node_modules/
+
+# Build output
+dist/

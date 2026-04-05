@@ -142,7 +142,7 @@ cp -r skills/* .claude/skills/        # Claude Code (project)
 
 ```
 test-skills/
-├── skills/                          # Skill sources (SKILL.md + references/)
+├── skills/                          # Source of truth (edit here)
 │   ├── e2e-test-conventions/        #   Reference skill (auto-loaded)
 │   ├── e2e-test-suite-init/         #   Scaffold a new e2e/ directory
 │   ├── create-pom/                  #   Generate a Page Object Model
@@ -177,6 +177,12 @@ If you're using AI to ship faster, Agent Mantis helps you:
 - maintain confidence at scale
 
 → Learn more: https://agentmantis.com
+
+## Architecture: Source of truth
+
+The `skills/` directory is the **single source of truth** for all skill content.
+
+**Only edit files inside `skills/`.** Do not create or modify files outside this directory for skill content. Each skill lives in its own subdirectory with a `SKILL.md` and optional `references/` folder — this is the standard format that `npx skills add` distributes to all agents.
 
 ## Contributing
 
