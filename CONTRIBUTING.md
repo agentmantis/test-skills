@@ -4,7 +4,7 @@ Thanks for your interest in contributing! This guide covers how to add new skill
 
 ## How Skills Are Structured
 
-Each skill lives in `skills/<skill-name>/` and follows the Claude Code SKILL.md format:
+Each skill lives in `skills/<skill-name>/` and follows the [Agent Skills](https://agentskills.io) standard:
 
 ```
 skill-name/
@@ -58,7 +58,7 @@ Before submitting a skill:
 
 1. Fork the repo and create a feature branch.
 2. Make your changes following the guidelines above.
-3. Submit a pull request with a clear description of what changed and why.
+3. Push your branch and coordinate with the maintainers for review.
 
 ## Code of Conduct
 
