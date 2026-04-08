@@ -78,7 +78,7 @@ The skills describe per-environment `.env.{env}` files. Adapt the pattern to mat
 - Environment names (e.g., `local`, `dev`, `staging`, `production`)
 - Variable names (e.g., `BASE_URL`, `LOGIN_EMAIL`, `LOGIN_PASSWORD`, `AUTH_FILE`)
 - The `env-config.ts` loader to match your variable set
-- Default environment (the skills default to `production` when `TEST_ENV` is not set)
+- `TEST_ENV` handling (`TEST_ENV` is required — the skills throw an error when it is not set, to prevent accidental runs against production)
 
 ## Authentication
 
