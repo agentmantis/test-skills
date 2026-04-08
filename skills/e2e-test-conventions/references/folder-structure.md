@@ -22,7 +22,7 @@ Shared utility functions that are NOT page objects. Key files:
 
 ### `e2e/poms/`
 
-Page Object Models — one file per page/view. Every POM extends a base class that enforces `setUp()` and `tearDown()` lifecycle methods. POMs encapsulate all locators and page interactions.
+Page Object Models — one file per page/view. Every POM extends `BasePage` (`base.page.ts`), which enforces `setUp()` and `tearDown()` lifecycle methods and provides reusable helper methods shared across all POMs (e.g., `waitForToast`, `dismissModal`, `waitForLoadingComplete`). Derived POMs should contain only page-specific behavior; any helper that is useful across multiple pages belongs in `BasePage`.
 
 ### `e2e/test-data/`
 

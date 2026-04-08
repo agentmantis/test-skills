@@ -28,6 +28,7 @@ Generate a POM class for the specified page following all E2E test conventions.
 - **One page = one POM** — every distinct page/view gets exactly one POM file
 - **All POMs extend the base page class** — check `e2e/poms/base.page.ts` for the abstract class
 - **Implement `setUp()` and `tearDown()`** — inherited from the base class
+- **Reusable helpers belong in `BasePage`** — if a helper method is useful across multiple POMs (e.g., `waitForToast`, `dismissModal`), it must live in `BasePage`, not in a derived POM. Derived POMs should contain only page-specific behavior. If you find yourself writing the same helper in a second POM, promote it to `BasePage` immediately
 - **NEVER reference another POM from within a POM** — if a test needs multiple pages, the spec file orchestrates between POMs
 - **Detailed JSDoc on every public method** — describe what it does step by step, with `@param` tags
 - **Use the selector priority order**: `getByRole()` > `getByLabel()` > `getByText()` > `getByPlaceholder()` > `locator()`
