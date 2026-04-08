@@ -14,7 +14,17 @@ import * as path from 'path';
 // environment, so CLI exports and CI-injected values always win.
 // ──────────────────────────────────────────────
 
-const env = process.env.TEST_ENV || 'production';
+if (!process.env.TEST_ENV) {
+    throw new Error(
+        'TEST_ENV is not set. You must specify the target environment explicitly.\n' +
+        'Example: TEST_ENV=dev npx playwright test\n' +
+        'Valid values depend on your .env.{env} files (e.g., local, dev, test, uat, production).\n\n' +
+        'Why: Defaulting to production when TEST_ENV is missing is dangerous — ' +
+        'a forgotten variable should never cause an E2E run to hit production by accident.'
+    );
+}
+
+const env = process.env.TEST_ENV;
 const e2eDir = path.resolve(__dirname, '..');
 
 dotenv.config({ path: path.join(e2eDir, '.env') });

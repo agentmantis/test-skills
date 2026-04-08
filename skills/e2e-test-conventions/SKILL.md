@@ -179,10 +179,12 @@ AUTH_FILE="e2e/.auth/user.json"
 
 ### Selecting the Active Environment
 
+`TEST_ENV` is **required**. If it is not set, `env-config.ts` throws immediately — the test run will not start. This prevents accidental E2E runs against production when someone forgets to set the variable.
+
 ```bash
 TEST_ENV=dev npx playwright test          # loads .env then .env.dev
 TEST_ENV=production npx playwright test    # loads .env then .env.production
-npx playwright test                        # defaults to production
+npx playwright test                        # ❌ ERROR — TEST_ENV is not set
 ```
 
 ### Two-Layer Loading
@@ -198,8 +200,9 @@ The module exports helper functions — `getEnvConfig()`, `getBaseUrl()`, `getCr
 
 ### Rules
 
+- **`TEST_ENV` is required** — missing it throws an error so E2E runs never silently target production
 - All variables (`BASE_URL`, `LOGIN_EMAIL`, `LOGIN_PASSWORD`, `AUTH_FILE`) are **required** — missing ones throw an error
-- **Never fall back to hardcoded defaults**
+- **Never fall back to hardcoded defaults** for required environment values; throw an error if they are missing
 - `.env.*` files contain secrets and are **git-ignored**
 - `.env.example` is the only env file committed — it serves as the template
 
