@@ -118,4 +118,5 @@ Before finalising a POM, verify:
 - [ ] Selectors follow priority order (role > label > text > placeholder > CSS)
 - [ ] No imports of other POMs
 - [ ] No hardcoded test data (data comes from specs via method parameters)
+- [ ] No reusable helpers that belong in `BasePage` — if a method could serve multiple POMs, move it to `base.page.ts`
 - [ ] File compiles with no TypeScript errors

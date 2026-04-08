@@ -137,6 +137,46 @@ See [references/auth-setup.md](references/auth-setup.md) for the full pattern.
 
 ---
 
+## BasePage vs Derived POM Methods
+
+`BasePage` is the single home for **reusable helper methods** that are useful across multiple pages. Derived POMs should stay focused on page-specific behavior only.
+
+### When a method belongs in `BasePage`
+
+Move a helper to `BasePage` when it is:
+
+- **Reusable across multiple POMs** — e.g., dismissing a modal, waiting for a toast notification, or checking a loading spinner
+- **Not tightly coupled to a single page** — it works the same regardless of which page is active
+- **Generic enough to be inherited cleanly** — no page-specific selectors or assumptions
+- **Likely to be duplicated** if left in a feature-specific POM
+
+Examples of `BasePage` helpers:
+- `waitForToast(message)` — waits for and verifies a toast notification
+- `dismissModal()` — closes any open modal dialog
+- `waitForLoadingComplete()` — waits for a loading spinner to disappear
+- `getTableRowCount()` — counts rows in a data table present on many pages
+
+### When a method belongs in a derived POM
+
+Keep a helper in the specific POM when it is:
+
+- **Unique to one page** — e.g., filling a page-specific form
+- **Dependent on page-specific structure** — uses selectors that only exist on that page
+- **Not expected to be reused** elsewhere
+
+### Why this matters
+
+- **Reduces duplication** — shared logic lives in one place instead of being copied across POMs
+- **Centralises shared behavior** — updates to a common helper propagate to all POMs automatically
+- **Keeps derived POMs small and focused** — each POM only contains what is specific to its page
+- **Improves discoverability** — developers know to look at `BasePage` for shared utilities
+
+### Rule
+
+If you find yourself writing the same helper in a second POM, **promote it to `BasePage`** immediately. Do not leave duplicate helpers scattered across feature POMs.
+
+---
+
 ## Selectors and Locator Strategy
 
 Use this priority order:
